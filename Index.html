@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>स्वराज्य 3D — राजा शिवछत्रपती (भाग १ व २)</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: #0e0704; color: #fff5e4;
+      font-family: system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif;
+      touch-action: none;
+    }
+    #game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+    /* Top HUD */
+    #hud {
+      position: fixed; top: 8px; left: 8px; right: 8px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      z-index: 25; pointer-events: none;
+    }
+    .box {
+      background: rgba(16, 8, 4, 0.86);
+      border: 1px solid rgba(247, 200, 88, 0.65);
+      border-radius: 10px; padding: 6px 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .hero-name { font-size: 13px; font-weight: 800; color: #ffd369; }
+    .meta { font-size: 10.5px; color: #ffe3be; margin-top: 2px; }
+    .bars { display: flex; gap: 6px; margin-top: 4px; }
+    .bar { width: 82px; height: 7px; background: rgba(255,255,255,0.16); border-radius: 99px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; transition: width 0.12s; }
+    .bar.hp > i { background: linear-gradient(90deg, #dc2626, #22c55e); }
+    .bar.st > i { background: linear-gradient(90deg, #f59e0b, #fef08a); }
+
+    .top-btns { display: flex; gap: 6px; pointer-events: auto; }
+    .tbtn {
+      background: rgba(34, 16, 7, 0.94); color: #ffdca8;
+      border: 1px solid #f7c858; border-radius: 8px; padding: 6px 9px;
+      font-size: 11px; font-weight: 700;
+    }
+
+    /* Boss HUD */
+    #boss-hud {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      width: min(92vw, 430px); background: rgba(28, 7, 7, 0.92);
+      border: 1.5px solid #ef4444; border-radius: 10px; padding: 5px 10px;
+      display: none; z-index: 25; pointer-events: none;
+    }
+    #boss-hud.show { display: block; }
+    #boss-label { font-size: 12px; font-weight: 800; color: #fca5a5; display: flex; justify-content: space-between; }
+    #boss-bar-wrap { height: 8px; background: rgba(255,255,255,0.15); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+    #boss-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #991b1b, #ef4444); }
+
+    /* Minimap */
+    #minimap {
+      position: fixed; top: 66px; right: 10px; width: 92px; height: 92px;
+      border-radius: 12px; border: 1.5px solid rgba(247,200,88,0.75);
+      background: rgba(14, 8, 4, 0.85); z-index: 22; pointer-events: none;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 162px; left: 50%; transform: translateX(-50%);
+      background: rgba(20, 10, 4, 0.92); border: 1px solid #f7c858;
+      color: #ffe8b8; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; z-index: 26; pointer-events: none; opacity: 0; transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; }
+
+    /* Touch Controls */
+    #joy {
+      position: fixed; left: 16px; bottom: 18px; width: 116px; height: 116px;
+      border-radius: 50%; background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(247,200,88,0.62); z-index: 30;
+    }
+    #knob {
+      position: absolute; left: 34px; top: 34px; width: 48px; height: 48px;
+      border-radius: 50%; background: rgba(247,200,88,0.92);
+    }
+    #pad {
+      position: fixed; right: 12px; bottom: 18px;
+      display: grid; grid-template-columns: repeat(3, 56px); gap: 7px; z-index: 30;
+    }
+    .abtn {
+      width: 56px; height: 56px; border-radius: 14px;
+      border: 1.5px solid #f7c858; background: rgba(28, 13, 6, 0.9);
+      color: #fff; font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .abtn span { font-size: 18px; line-height: 1.1; }
+    .abtn:active { transform: scale(0.93); background: rgba(247,200,88,0.35); }
+
+    /* Modals */
+    .modal {
+      position: fixed; inset: 0; background: rgba(8, 4, 2, 0.88);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60;
+    }
+    .modal.open { display: flex; }
+    .card {
+      width: 100%; max-width: 470px; max-height: 86vh; overflow-y: auto;
+      background: linear-gradient(165deg, #2b1409, #150904);
+      border: 1.5px solid #f7c858; border-radius: 14px; padding: 15px;
+    }
+    .card h2 { margin: 4px 0 6px; font-size: 18px; color: #ffd369; }
+    .card p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: #fff0d6; }
+    .row-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
+    .opt {
+      padding: 8px; border-radius: 9px; border: 1px solid rgba(247,200,88,0.45);
+      background: rgba(255,255,255,0.05); color: #fff0d6; font-size: 12px; text-align: left;
+    }
+    .opt.active { border-color: #ff8c24; background: rgba(255,123,28,0.28); font-weight: 700; }
+    .primary {
+      width: 100%; padding: 11px; border: none; border-radius: 10px;
+      background: linear-gradient(90deg, #ff7b1c, #f5b83d); color: #190a03;
+      font-size: 14px; font-weight: 800; margin-top: 4px;
+    }
+    .ch-btn {
+      width: 100%; text-align: left; padding: 8px 10px; border-radius: 9px;
+      border: 1px solid rgba(247,200,88,0.4); background: rgba(255,255,255,0.05);
+      color: #fff2dc; font-size: 12.5px; margin-bottom: 6px;
+    }
+    .ch-btn.active { border-color: #ff8c24; background: rgba(255,123,28,0.25); }
+    .note-box {
+      font-size: 11px; color: #ffdca8; background: rgba(0,0,0,0.35);
+      border-radius: 8px; padding: 8px; margin-bottom: 10px; border: 1px dashed rgba(247,200,88,0.4);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <canvas id="minimap" width="184" height="184"></canvas>
+  <div id="toast"></div>
+
+  <div id="hud">
+    <div class="box">
+      <div class="hero-name" id="hud-hero">छत्रपती शिवाजी महाराज</div>
+      <div class="meta" id="hud-ch">भाग १ • अध्याय १: शिवनेरी व शपथ</div>
+      <div class="bars">
+        <div class="bar hp"><i id="hp-fill" style="width:100%"></i></div>
+        <div class="bar st"><i id="st-fill" style="width:100%"></i></div>
+      </div>
+      <div class="meta" id="hud-stats">HP 100 • शत्रू 0/0 • यश 0</div>
+    </div>
+    <div class="top-btns">
+      <button class="tbtn" id="btn-menu">मेनू</button>
+      <button class="tbtn" id="btn-ch">अध्याय</button>
+    </div>
+  </div>
+
+  <div id="boss-hud">
+    <div id="boss-label"><span id="boss-name">अफझलखान</span><span id="boss-hp-txt">100%</span></div>
+    <div id="boss-bar-wrap"><div id="boss-bar"></div></div>
+  </div>
+
+  <div id="joy"><div id="knob"></div></div>
+  <div id="pad">
+    <button class="abtn" id="act-slash"><span>⚔️</span>तलवार</button>
+    <button class="abtn" id="act-horse"><span>🐎</span>घोडा</button>
+    <button class="abtn" id="act-cam"><span>🎥</span>कॅमेरा</button>
+    <button class="abtn" id="act-block"><span>🛡️</span>ढाल</button>
+    <button class="abtn" id="act-cry"><span>🚩</span>गर्जना</button>
+    <button class="abtn" id="act-temple"><span>🛕</span>मंदिर</button>
+  </div>
+
+  <!-- Main Menu -->
+  <div class="modal open" id="menu-modal">
+    <div class="card">
+      <div style="font-size:11px;color:#ff9d42;font-weight:700;">राजा शिवछत्रपती (भाग १ व २) • 3D WebGL</div>
+      <h2>स्वराज्य मुख्य मेनू</h2>
+      <p>अधिक वास्तववादी प्रकाशयोजना (PBR/ACES), किल्ल्याची तटबंदी, बुरुज, महादेवाचे मंदिर, घोडा, तलवार वार, आणि बॉस लढाया.</p>
+
+      <div class="note-box">
+        <b>कस्टम 3D मॉडेल्स (.glb):</b> हवे असल्यास कोडमधील <code>CUSTOM_GLB_ASSETS</code> मध्ये GLTF/GLB URL टाकून बाह्य 3D मॉडेल्सही आपोआप लोड होतात; नसल्यास सुधारित 3D मॉडेल्स चालतात.
+      </div>
+
+      <div style="font-size:12px;color:#ffd369;margin-bottom:4px;">पात्र निवडा:</div>
+      <div class="row-opts" id="hero-opts">
+        <button class="opt active" data-hero="shivaji">👑 शिवाजी महाराज<br><small>जिरेटोप • ढाल-भवानी तलवार</small></button>
+        <button class="opt" data-hero="sambhaji">🔥 संभाजी महाराज<br><small>कवच • वेगवान वार</small></button>
+      </div>
+
+      <div style="font-size:12px;color:#ffd369;margin-bottom:4px;">मोड व अडचण:</div>
+      <div class="row-opts">
+        <button class="opt active" id="mode-story">⚔️ अध्याय युद्ध</button>
+        <button class="opt" id="mode-roam">🏰 किल्ला भ्रमंती</button>
+        <button class="opt active" id="diff-normal">⚖️ सामान्य</button>
+        <button class="opt" id="diff-hard">💀 कठीण</button>
+      </div>
+
+      <button class="primary" id="btn-start">खेळ सुरू करा</button>
+    </div>
+  </div>
+
+  <!-- Chapters Modal -->
+  <div class="modal" id="ch-modal">
+    <div class="card">
+      <h2>अध्याय निवडा (भाग १ व २)</h2>
+      <div id="ch-list"></div>
+      <button class="primary" id="ch-close">बंद करा</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    // Optional external GLB/GLTF asset URLs (leave empty to use built-in sculpted 3D meshes)
+    const CUSTOM_GLB_ASSETS = {
+      hero: "",
+      horse: "",
+      temple: ""
+    };
+
+    const CHAPTERS = [
+      { part:"भाग १", num:1, name:"शिवनेरी व रायरेश्वराची शपथ", fort:"शिवनेरी / रायरेश्वर", skyTop:0x2b170e, skyBot:0xb35d28, ground:0x593d24, wall:0x86674b, temple:true, waves:2, enemies:3, hp:60, boss:null, horse:false },
+      { part:"भाग १", num:2, name:"तोरणा ते राजगड", fort:"किल्ले तोरणा", skyTop:0x241b12, skyBot:0xa86b30, ground:0x523e27, wall:0x75614d, temple:true, waves:2, enemies:4, hp:70, boss:null, horse:false },
+      { part:"भाग १", num:3, name:"प्रतापगड — अफझलखान वध", fort:"किल्ले प्रतापगड", skyTop:0x260d0b, skyBot:0xb84222, ground:0x543320, wall:0x7a5741, temple:true, waves:2, enemies:4, hp:75, boss:{ name:"अफझलखान", hp:300, color:0x141820, turban:0xd97706, scale:1.45 }, horse:false },
+      { part:"भाग २", num:4, name:"पावनखिंड — बाजीप्रभू", fort:"घोडखिंड / विशालगड", skyTop:0x111926, skyBot:0x536680, ground:0x403e30, wall:0x5e5d52, temple:false, waves:3, enemies:5, hp:80, boss:null, horse:true },
+      { part:"भाग २", num:5, name:"लाल महाल — शाहिस्तेखान", fort:"पुणे - लाल महाल", skyTop:0x210f14, skyBot:0x8c3c33, ground:0x4d3228, wall:0x854233, temple:false, waves:2, enemies:5, hp:85, boss:{ name:"शाहिस्तेखान", hp:340, color:0x2d2a6e, turban:0xeab308, scale:1.42 }, horse:false },
+      { part:"भाग २", num:6, name:"सिंहगड — तानाजी मालुसरे", fort:"किल्ले सिंहगड", skyTop:0x141221, skyBot:0x52445c, ground:0x42372c, wall:0x695848, temple:true, waves:3, enemies:5, hp:90, boss:{ name:"उदयभान राठोड", hp:380, color:0x451f1f, turban:0xdc2626, scale:1.45 }, horse:false },
+      { part:"भाग २", num:7, name:"रायगड राज्याभिषेक व औरंगजेब", fort:"किल्ले रायगड", skyTop:0x2b1407, skyBot:0xd9862e, ground:0x63492c, wall:0x967554, temple:true, waves:3, enemies:6, hp:100, boss:{ name:"औरंगजेब सेनापती", hp:460, color:0x1c1917, turban:0xfbbf24, scale:1.55 }, horse:true }
+    ];
+
+    const canvas = document.getElementById("game-canvas");
+    const mini = document.getElementById("minimap");
+    const mctx = mini.getContext("2d");
+    const toastEl = document.getElementById("toast");
+
+    const state = {
+      paused: true,
+      hero: "shivaji",
+      roamMode: false,
+      hardMode: false,
+      chIdx: 0,
+      wave: 1,
+      score: 0,
+      hp: 100, maxHp: 100,
+      stamina: 100,
+      x: 0, z: 22, yaw: Math.PI,
+      mounted: false,
+      blocking: false,
+      slashTimer: 0,
+      cryCd: 0,
+      camMode: 0,
+      camYaw: 0,
+      keys: {},
+      joy: { active:false, id:null, dx:0, dy:0 },
+      drag: { active:false, id:null, lastX:0 },
+      enemies: [],
+      allies: [],
+      slashes: [],
+      defeated: 0,
+      totalEnemies: 0,
+      api: null
+    };
+
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 1650);
+    }
+
+    function updateHUD() {
+      const ch = CHAPTERS[state.chIdx];
+      document.getElementById("hud-hero").textContent = state.hero === "sambhaji" ? "छत्रपती संभाजी महाराज" : "छत्रपती शिवाजी महाराज";
+      document.getElementById("hud-ch").textContent = `${ch.part} • अध्याय ${ch.num}: ${ch.name} (${state.roamMode ? "भ्रमंती" : "लाट " + state.wave + "/" + ch.waves})`;
+      document.getElementById("hp-fill").style.width = `${Math.max(0, state.hp / state.maxHp * 100)}%`;
+      document.getElementById("st-fill").style.width = `${Math.max(0, state.stamina)}%`;
+      document.getElementById("hud-stats").textContent = `HP ${Math.round(state.hp)} • शत्रू ${state.defeated}/${state.totalEnemies} • यश ${state.score}`;
+
+      const boss = state.enemies.find(e => e.isBoss && e.alive);
+      const bHud = document.getElementById("boss-hud");
+      if (boss) {
+        bHud.classList.add("show");
+        document.getElementById("boss-name").textContent = boss.name;
+        const pct = Math.max(0, Math.round(boss.hp / boss.maxHp * 100));
+        document.getElementById("boss-hp-txt").textContent = pct + "%";
+        document.getElementById("boss-bar").style.width = pct + "%";
+      } else {
+        bHud.classList.remove("show");
+      }
+    }
+
+    function spawnWave(waveNum) {
+      const ch = CHAPTERS[state.chIdx];
+      const mult = state.hardMode ? 1.35 : 1.0;
+      state.enemies = [];
+      for (let i = 0; i < ch.enemies; i++) {
+        const ang = (i / Math.max(1, ch.enemies)) * Math.PI * 1.4 - Math.PI * 0.7;
+        const r = 13 + (i % 3) * 5;
+        const hp = Math.round(ch.hp * mult);
+        state.enemies.push({
+          id: i, isBoss: false, name: "सैनिक",
+          x: Math.sin(ang) * r, z: -8 - Math.cos(ang) * 8,
+          hp, maxHp: hp, speed: (2.7 + waveNum * 0.25) * (state.hardMode ? 1.15 : 1),
+          atkCd: 0.9 + Math.random(), alive: true, hit: 0, yaw: 0, scale: 1
+        });
+      }
+      if (ch.boss && waveNum === ch.waves) {
+        const bhp = Math.round(ch.boss.hp * mult);
+        state.enemies.push({
+          id: 99, isBoss: true, name: ch.boss.name,
+          x: 0, z: -18, hp: bhp, maxHp: bhp,
+          speed: 2.9 * (state.hardMode ? 1.15 : 1),
+          atkCd: 1.0, alive: true, hit: 0, yaw: 0,
+          scale: ch.boss.scale, color: ch.boss.color, turban: ch.boss.turban
+        });
+      }
+      state.defeated = 0;
+      state.totalEnemies = state.enemies.length;
+    }
+
+    function loadChapter(idx) {
+      state.chIdx = idx;
+      const ch = CHAPTERS[idx];
+      state.hp = state.maxHp; state.stamina = 100;
+      state.x = 0; state.z = 22; state.yaw = Math.PI; state.camYaw = 0;
+      state.mounted = ch.horse; state.wave = 1;
+      state.allies = [
+        { x: -6, z: 18, yaw: Math.PI, cd: 0.8 },
+        { x: 6, z: 18, yaw: Math.PI, cd: 1.1 }
+      ];
+      if (!state.roamMode) spawnWave(1);
+      else { state.enemies = []; state.defeated = 0; state.totalEnemies = 0; }
+      if (state.api) state.api.rebuildChapter(ch);
+      updateHUD();
+      toast(`${ch.fort} — ${ch.name}`);
+    }
+
+    function slash() {
+      if (state.paused || state.stamina < 12) return;
+      state.stamina = Math.max(0, state.stamina - 12);
+      state.slashTimer = 0.28;
+      state.slashes.push({ x: state.x, z: state.z, yaw: state.yaw, life: 1.0 });
+      const range = state.mounted ? 6.4 : 5.0;
+      const dmg = (state.hero === "sambhaji" ? 40 : 34) * (state.mounted ? 1.35 : 1);
+      state.enemies.forEach(e => {
+        if (!e.alive) return;
+        const d = Math.hypot(e.x - state.x, e.z - state.z);
+        if (d <= range) {
+          e.hp -= dmg; e.hit = 0.22;
+          const nx = (e.x - state.x) / Math.max(0.1, d), nz = (e.z - state.z) / Math.max(0.1, d);
+          e.x += nx * 1.7; e.z += nz * 1.7;
+          if (e.hp <= 0) {
+            e.alive = false; state.defeated++;
+            state.score += e.isBoss ? 850 : 150;
+            toast(e.isBoss ? `${e.name} पराभूत!` : "शत्रू हरवला!");
+          }
+        }
+      });
+      checkWave();
+      updateHUD();
+    }
+
+    function warCry() {
+      if (state.paused || state.cryCd > 0) return;
+      state.cryCd = 6;
+      state.hp = Math.min(state.maxHp, state.hp + 20);
+      toast("हर हर महादेव!");
+      state.enemies.forEach(e => {
+        if (!e.alive) return;
+        if (Math.hypot(e.x - state.x, e.z - state.z) < 11.5) {
+          e.hp -= 28; e.hit = 0.3;
+          if (e.hp <= 0) { e.alive = false; state.defeated++; state.score += e.isBoss ? 850 : 150; }
+        }
+      });
+      checkWave();
+      updateHUD();
+    }
+
+    function checkWave() {
+      if (state.roamMode || state.totalEnemies === 0) return;
+      if (state.defeated >= state.totalEnemies) {
+        const ch = CHAPTERS[state.chIdx];
+        if (state.wave < ch.waves) {
+          state.wave++;
+          spawnWave(state.wave);
+          if (state.api) state.api.syncEnemies();
+          toast(`लाट ${state.wave}/${ch.waves} सुरू!`);
+        } else if (state.chIdx < CHAPTERS.length - 1) {
+          toast("अध्याय पूर्ण! पुढचा अध्याय...");
+          setTimeout(() => loadChapter(state.chIdx + 1), 1100);
+        } else {
+          toast("स्वराज्य विजयी! सर्व ७ अध्याय पूर्ण!");
+        }
+      }
+    }
+
+    // UI wiring
+    const menuModal = document.getElementById("menu-modal");
+    const chModal = document.getElementById("ch-modal");
+    document.getElementById("btn-menu").onclick = () => { state.paused = true; menuModal.classList.add("open"); };
+    document.getElementById("btn-start").onclick = () => { menuModal.classList.remove("open"); state.paused = false; loadChapter(state.chIdx); };
+
+    document.querySelectorAll("#hero-opts .opt").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll("#hero-opts .opt").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        state.hero = b.dataset.hero;
+        if (state.api) state.api.setHeroStyle(state.hero);
+      };
+    });
+    const mStory = document.getElementById("mode-story"), mRoam = document.getElementById("mode-roam");
+    mStory.onclick = () => { state.roamMode = false; mStory.classList.add("active"); mRoam.classList.remove("active"); };
+    mRoam.onclick = () => { state.roamMode = true; mRoam.classList.add("active"); mStory.classList.remove("active"); };
+    const dNorm = document.getElementById("diff-normal"), dHard = document.getElementById("diff-hard");
+    dNorm.onclick = () => { state.hardMode = false; dNorm.classList.add("active"); dHard.classList.remove("active"); };
+    dHard.onclick = () => { state.hardMode = true; dHard.classList.add("active"); dNorm.classList.remove("active"); };
+
+    document.getElementById("btn-ch").onclick = () => {
+      const list = document.getElementById("ch-list");
+      list.innerHTML = "";
+      CHAPTERS.forEach((c, i) => {
+        const b = document.createElement("button");
+        b.className = "ch-btn" + (i === state.chIdx ? " active" : "");
+        b.innerHTML = `<strong>${c.part} • अध्याय ${c.num}: ${c.name}</strong><br><small style="color:#ffd089">${c.fort}${c.boss ? " • बॉस: " + c.boss.name : ""}</small>`;
+        b.onclick = () => { chModal.classList.remove("open"); state.paused = false; loadChapter(i); };
+        list.appendChild(b);
+      });
+      state.paused = true; chModal.classList.add("open");
+    };
+    document.getElementById("ch-close").onclick = () => { chModal.classList.remove("open"); state.paused = false; };
+
+    document.getElementById("act-slash").addEventListener("pointerdown", e => { e.stopPropagation(); slash(); });
+    document.getElementById("act-horse").addEventListener("pointerdown", e => { e.stopPropagation(); state.mounted = !state.mounted; toast(state.mounted ? "घोड्यावर स्वार!" : "पायी चाल"); });
+    document.getElementById("act-cam").addEventListener("pointerdown", e => { e.stopPropagation(); state.camMode = (state.camMode + 1) % 3; toast(["जवळचा कॅमेरा", "रुंद कॅमेरा", "उंच किल्ला कॅमेरा"][state.camMode]); });
+    document.getElementById("act-cry").addEventListener("pointerdown", e => { e.stopPropagation(); warCry(); });
+    document.getElementById("act-temple").addEventListener("pointerdown", e => { e.stopPropagation(); state.x = -14; state.z = -12; toast("महादेवाच्या मंदिरापाशी!"); });
+    const blk = document.getElementById("act-block");
+    blk.addEventListener("pointerdown", e => { e.stopPropagation(); state.blocking = true; });
+    blk.addEventListener("pointerup", () => state.blocking = false);
+    blk.addEventListener("pointercancel", () => state.blocking = false);
+
+    const joy = document.getElementById("joy"), knob = document.getElementById("knob");
+    function setJoy(cx, cy) {
+      const r = joy.getBoundingClientRect();
+      let dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
+      const d = Math.hypot(dx, dy), maxR = 34;
+      if (d > maxR) { dx = dx / d * maxR; dy = dy / d * maxR; }
+      state.joy.dx = dx / maxR; state.joy.dy = dy / maxR;
+      knob.style.transform = `translate(${dx}px,${dy}px)`;
+    }
+    joy.addEventListener("pointerdown", e => { e.stopPropagation(); state.joy.active = true; state.joy.id = e.pointerId; joy.setPointerCapture(e.pointerId); setJoy(e.clientX, e.clientY); });
+    joy.addEventListener("pointermove", e => { if (state.joy.active && e.pointerId === state.joy.id) setJoy(e.clientX, e.clientY); });
+    const endJoy = e => { if (state.joy.active && e.pointerId === state.joy.id) { state.joy.active = false; state.joy.dx = 0; state.joy.dy = 0; knob.style.transform = "translate(0,0)"; } };
+    joy.addEventListener("pointerup", endJoy); joy.addEventListener("pointercancel", endJoy);
+
+    canvas.addEventListener("pointerdown", e => { state.drag.active = true; state.drag.id = e.pointerId; state.drag.lastX = e.clientX; });
+    canvas.addEventListener("pointermove", e => {
+      if (!state.drag.active || e.pointerId !== state.drag.id) return;
+      state.camYaw -= (e.clientX - state.drag.lastX) * 0.011;
+      state.drag.lastX = e.clientX;
+    });
+    canvas.addEventListener("pointerup", () => state.drag.active = false);
+    canvas.addEventListener("pointercancel", () => state.drag.active = false);
+
+    window.addEventListener("keydown", e => { state.keys[e.code] = true; if (e.code === "KeyF") state.mounted = !state.mounted; if (e.code === "Space") slash(); if (e.code === "KeyE") warCry(); });
+    window.addEventListener("keyup", e => state.keys[e.code] = false);
+
+    function drawMinimap() {
+      mctx.clearRect(0, 0, 184, 184);
+      mctx.strokeStyle = "rgba(247,200,88,0.35)"; mctx.strokeRect(12, 12, 160, 160);
+      const mx = x => 92 + x * 2.4, my = z => 92 + z * 2.4;
+      mctx.fillStyle = "#fde047"; mctx.fillRect(mx(-14) - 4, my(-12) - 4, 8, 8);
+      mctx.fillStyle = "#38bdf8"; state.allies.forEach(a => mctx.fillRect(mx(a.x) - 2.5, my(a.z) - 2.5, 5, 5));
+      mctx.fillStyle = "#22c55e";
+      state.enemies.forEach(e => {
+        if (!e.alive) return;
+        mctx.fillStyle = e.isBoss ? "#ff2e2e" : "#22c55e";
+        mctx.beginPath(); mctx.arc(mx(e.x), my(e.z), e.isBoss ? 5.5 : 3, 0, Math.PI * 2); mctx.fill();
+      });
+      mctx.fillStyle = "#ff7b1c"; mctx.beginPath(); mctx.arc(mx(state.x), my(state.z), 4.5, 0, Math.PI * 2); mctx.fill();
+    }
+
+    function step(dt) {
+      if (state.paused) return;
+      state.stamina = Math.min(100, state.stamina + 18 * dt);
+      if (state.slashTimer > 0) state.slashTimer = Math.max(0, state.slashTimer - dt);
+      if (state.cryCd > 0) state.cryCd = Math.max(0, state.cryCd - dt);
+      state.slashes.forEach(s => s.life -= dt * 3.6);
+      state.slashes = state.slashes.filter(s => s.life > 0);
+
+      let mx = state.joy.dx, mz = state.joy.dy;
+      if (state.keys["KeyA"] || state.keys["ArrowLeft"]) mx -= 1;
+      if (state.keys["KeyD"] || state.keys["ArrowRight"]) mx += 1;
+      if (state.keys["KeyW"] || state.keys["ArrowUp"]) mz -= 1;
+      if (state.keys["KeyS"] || state.keys["ArrowDown"]) mz += 1;
+      const len = Math.hypot(mx, mz); if (len > 1) { mx /= len; mz /= len; }
+
+      const speed = (state.mounted ? 13.8 : 8.4) * dt;
+      if (len > 0.05) {
+        const c = Math.cos(state.camYaw), s = Math.sin(state.camYaw);
+        const wx = mx * c + mz * s, wz = -mx * s + mz * c;
+        state.x = Math.max(-34, Math.min(34, state.x + wx * speed));
+        state.z = Math.max(-28, Math.min(32, state.z + wz * speed));
+        state.yaw = Math.atan2(wx, wz);
+      }
+
+      state.allies.forEach(a => {
+        let target = null, best = 999;
+        state.enemies.forEach(e => { if (e.alive) { const d = Math.hypot(e.x - a.x, e.z - a.z); if (d < best) { best = d; target = e; } } });
+        if (target) {
+          const dx = target.x - a.x, dz = target.z - a.z, d = Math.hypot(dx, dz);
+          a.yaw = Math.atan2(dx, dz);
+          if (d > 2.6) { a.x += dx / d * 4.6 * dt; a.z += dz / d * 4.6 * dt; }
+          else { a.cd -= dt; if (a.cd <= 0) { a.cd = 1.2; target.hp -= 15; target.hit = 0.14; if (target.hp <= 0) { target.alive = false; state.defeated++; state.score += target.isBoss ? 850 : 150; checkWave(); updateHUD(); } } }
+        }
+      });
+
+      state.enemies.forEach((e, idx) => {
+        if (!e.alive) return;
+        if (e.hit > 0) e.hit = Math.max(0, e.hit - dt);
+        const dx = state.x - e.x, dz = state.z - e.z, d = Math.hypot(dx, dz);
+        e.yaw = Math.atan2(dx, dz);
+        if (d > (e.isBoss ? 3.2 : 2.3)) { e.x += dx / d * e.speed * dt; e.z += dz / d * e.speed * dt; }
+        else {
+          e.atkCd -= dt;
+          if (e.atkCd <= 0) {
+            e.atkCd = e.isBoss ? 1.0 : 1.4;
+            const raw = e.isBoss ? 18 : 10;
+            state.hp -= state.blocking ? raw * 0.2 : raw;
+            updateHUD();
+            if (state.hp <= 0) { state.hp = state.maxHp; toast("पराजय! पुन्हा सज्ज व्हा!"); loadChapter(state.chIdx); }
+          }
+        }
+        for (let j = idx + 1; j < state.enemies.length; j++) {
+          const o = state.enemies[j]; if (!o.alive) continue;
+          const sx = e.x - o.x, sz = e.z - o.z, sd = Math.hypot(sx, sz);
+          if (sd > 0.01 && sd < 2.2) { const p = (2.2 - sd) * 0.5; e.x += sx / sd * p; e.z += sz / sd * p; o.x -= sx / sd * p; o.z -= sz / sd * p; }
+        }
+      });
+      drawMinimap();
+    }
+
+    function makeSkyDome(THREE) {
+      const mat = new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false,
+        uniforms: { topColor: { value: new THREE.Color(0x2b170e) }, botColor: { value: new THREE.Color(0xb35d28) } },
+        vertexShader: `varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `uniform vec3 topColor; uniform vec3 botColor; varying vec3 vPos; void main(){ float h = clamp(normalize(vPos).y * 1.4, 0.0, 1.0); gl_FragColor = vec4(mix(botColor, topColor, pow(h, 0.7)), 1.0); }`
+      });
+      return new THREE.Mesh(new THREE.SphereGeometry(260, 24, 16), mat);
+    }
+
+    function makeGroundTexture(THREE) {
+      const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+      const g = c.getContext("2d");
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 2400; i++) {
+        const v = 195 + Math.floor(Math.random() * 55);
+        g.fillStyle = `rgb(${v},${Math.floor(v*0.92)},${Math.floor(v*0.82)})`;
+        g.fillRect(Math.random() * 256, Math.random() * 256, 3, 3);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(18, 18);
+      return tex;
+    }
+
+    function makeCharacter(THREE, cfg) {
+      const g = new THREE.Group();
+      const matBody = new THREE.MeshStandardMaterial({ color: cfg.body, roughness: 0.42, metalness: 0.42 });
+      const matSash = new THREE.MeshStandardMaterial({ color: cfg.sash, roughness: 0.52 });
+      const matSkin = new THREE.MeshStandardMaterial({ color: 0x8b5636, roughness: 0.65 });
+      const matTurban = new THREE.MeshStandardMaterial({ color: cfg.turban, roughness: 0.34, metalness: 0.48 });
+
+      const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.92, 10), matBody); legL.position.set(-0.22, 0.46, 0); g.add(legL);
+      const legR = legL.clone(); legR.position.x = 0.22; g.add(legR);
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.56, 1.24, 14), matBody); torso.position.y = 1.42; g.add(torso);
+      const sash = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.24, 0.7), matSash); sash.position.y = 1.06; g.add(sash);
+      const cape = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.28, 0.08), matSash); cape.position.set(0, 1.42, -0.44); cape.rotation.x = 0.18; g.add(cape);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.29, 14, 14), matSkin); head.position.y = 2.25; g.add(head);
+      const turban = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.36, 0.36, 16), matTurban); turban.position.y = 2.52; g.add(turban);
+      if (cfg.kalgi) {
+        const kalgi = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.44, 8), new THREE.MeshStandardMaterial({ color: 0xfffbeb, roughness: 0.35 }));
+        kalgi.position.set(0, 2.86, 0.15); kalgi.rotation.x = 0.3; g.add(kalgi);
+      }
+      const sword = new THREE.Group(); sword.position.set(0.62, 1.52, 0.12);
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.48, 0.04), new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.9, roughness: 0.15 }));
+      blade.position.y = 0.62; sword.add(blade);
+      const hilt = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.07, 0.15), new THREE.MeshStandardMaterial({ color: 0xf7c858, metalness: 0.8 }));
+      sword.add(hilt); sword.rotation.x = Math.PI / 3; g.add(sword);
+      const shield = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.43, 0.09, 18), new THREE.MeshStandardMaterial({ color: 0x5c351c, metalness: 0.45 }));
+      shield.rotation.z = Math.PI / 2; shield.position.set(-0.62, 1.45, 0.2); g.add(shield);
+
+      g.userData = { legL, legR, sword, shield, cape, torso, matBody };
+      return g;
+    }
+
+    function makeHorse(THREE) {
+      const g = new THREE.Group();
+      const coat = new THREE.MeshStandardMaterial({ color: 0x5e361e, roughness: 0.68 });
+      const mane = new THREE.MeshStandardMaterial({ color: 0x22120a, roughness: 0.85 });
+      const body = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.94, 2.55), coat); body.position.y = 1.32; g.add(body);
+      const chest = new THREE.Mesh(new THREE.SphereGeometry(0.64, 12, 12), coat); chest.position.set(0, 1.38, 1.15); g.add(chest);
+      const neck = new THREE.Mesh(new THREE.BoxGeometry(0.48, 1.16, 0.72), coat); neck.position.set(0, 1.98, 1.22); neck.rotation.x = -0.35; g.add(neck);
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.46, 0.92), coat); head.position.set(0, 2.42, 1.72); head.rotation.x = 0.26; g.add(head);
+      const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.2, 1.08, 8), mane); tail.position.set(0, 1.22, -1.42); tail.rotation.x = 0.4; g.add(tail);
+      const legs = [];
+      [[-0.38, 0.88], [0.38, 0.88], [-0.38, -0.9], [0.38, -0.9]].forEach(([x, z]) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.09, 1.22, 8), coat); leg.position.set(x, 0.6, z); g.add(leg); legs.push(leg);
+      });
+      const saddle = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.22, 0.98), new THREE.MeshStandardMaterial({ color: 0xa61c1c })); saddle.position.set(0, 1.82, 0); g.add(saddle);
+      g.userData = { legs, tail };
+      return g;
+    }
+
+    function makeTemple(THREE) {
+      const t = new THREE.Group();
+      const stone = new THREE.MeshStandardMaterial({ color: 0x917354, roughness: 0.85 });
+      const gold = new THREE.MeshStandardMaterial({ color: 0xf7c858, metalness: 0.7, roughness: 0.25 });
+      const base = new THREE.Mesh(new THREE.BoxGeometry(10, 1.2, 11.5), stone); base.position.y = 0.6; t.add(base);
+      const hall = new THREE.Mesh(new THREE.BoxGeometry(7.6, 4.5, 8.6), stone); hall.position.y = 3.45; t.add(hall);
+      for (let i = 0; i < 4; i++) {
+        const tier = new THREE.Mesh(new THREE.ConeGeometry(4.6 - i * 0.88, 2.2, 4), stone);
+        tier.rotation.y = Math.PI / 4; tier.position.y = 6.6 + i * 1.7; t.add(tier);
+      }
+      const kalash = new THREE.Mesh(new THREE.SphereGeometry(0.48, 12, 12), gold); kalash.position.y = 13.7; t.add(kalash);
+      const nandi = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.2, 2.1), stone); nandi.position.set(0, 1.8, 7.4); t.add(nandi);
+      return t;
+    }
+
+    function tryLoadGLB(url, targetGroup, label) {
+      if (!url || !window.THREE || !window.THREE.GLTFLoader) return;
+      const loader = new window.THREE.GLTFLoader();
+      loader.load(url, (gltf) => {
+        while (targetGroup.children.length) targetGroup.remove(targetGroup.children[0]);
+        targetGroup.add(gltf.scene);
+        toast(`${label} GLB लोड झाले`);
+      }, undefined, () => {});
+    }
+
+    function start3D() {
+      const THREE = window.THREE;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(58, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 480);
+
+      const sky = makeSkyDome(THREE);
+      scene.add(sky);
+
+      scene.add(new THREE.HemisphereLight(0xffe2ba, 0x3b2314, 1.25));
+      const sun = new THREE.DirectionalLight(0xfff4dc, 1.65); sun.position.set(42, 68, 36); scene.add(sun);
+      const rim = new THREE.DirectionalLight(0xff9442, 0.55); rim.position.set(-40, 22, -45); scene.add(rim);
+
+      const groundTex = makeGroundTexture(THREE);
+      const groundMat = new THREE.MeshStandardMaterial({ color: 0x593d24, map: groundTex, roughness: 0.92 });
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(280, 280), groundMat); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0x86674b, roughness: 0.85 });
+      const fortGroup = new THREE.Group();
+      const mainWall = new THREE.Mesh(new THREE.BoxGeometry(72, 9.5, 3.8), wallMat); mainWall.position.set(0, 4.75, -29); fortGroup.add(mainWall);
+      [-36, 36].forEach(bx => {
+        const b = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 5.0, 13, 16), wallMat); b.position.set(bx, 6.5, -29); fortGroup.add(b);
+      });
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 13.5, 8), new THREE.MeshStandardMaterial({ color: 0x4b2e19 })); pole.position.set(0, 15.8, -29); fortGroup.add(pole);
+      const flag = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 3.2), new THREE.MeshStandardMaterial({ color: 0xff6b1a, side: THREE.DoubleSide, roughness: 0.7 })); flag.position.set(3.0, 20.6, -29); fortGroup.add(flag);
+      scene.add(fortGroup);
+
+      const templeHolder = new THREE.Group();
+      templeHolder.add(makeTemple(THREE));
+      templeHolder.position.set(-14, 0, -12);
+      scene.add(templeHolder);
+      tryLoadGLB(CUSTOM_GLB_ASSETS.temple, templeHolder, "मंदिर");
+
+      const peakMat = new THREE.MeshStandardMaterial({ color: 0x2c1f17, roughness: 1 });
+      for (let i = 0; i < 18; i++) {
+        const a = i / 18 * Math.PI * 2;
+        const p = new THREE.Mesh(new THREE.ConeGeometry(24 + (i % 3) * 8, 30 + (i % 4) * 9, 8), peakMat);
+        p.position.set(Math.sin(a) * 88, 13, Math.cos(a) * 88); scene.add(p);
+      }
+
+      const heroHolder = new THREE.Group();
+      const heroMesh = makeCharacter(THREE, { body: 0x9b1c1c, sash: 0xff7b1c, turban: 0xf7c858, kalgi: true });
+      heroHolder.add(heroMesh);
+      scene.add(heroHolder);
+      tryLoadGLB(CUSTOM_GLB_ASSETS.hero, heroHolder, "महाराज");
+
+      const horseHolder = new THREE.Group();
+      const horseMesh = makeHorse(THREE);
+      horseHolder.add(horseMesh);
+      scene.add(horseHolder);
+      tryLoadGLB(CUSTOM_GLB_ASSETS.horse, horseHolder, "घोडा");
+
+      // Slash arc VFX pool
+      const slashArcs = [];
+      for (let i = 0; i < 4; i++) {
+        const arc = new THREE.Mesh(
+          new THREE.RingGeometry(1.6, 2.8, 18, 1, -Math.PI * 0.45, Math.PI * 0.9),
+          new THREE.MeshBasicMaterial({ color: 0xffb347, side: THREE.DoubleSide, transparent: true, opacity: 0 })
+        );
+        arc.rotation.x = -Math.PI / 2;
+        scene.add(arc); slashArcs.push(arc);
+      }
+
+      let enemyMeshes = [], allyMeshes = [];
+      function syncEnemies() {
+        enemyMeshes.forEach(m => scene.remove(m)); enemyMeshes = [];
+        state.enemies.forEach(e => {
+          const m = makeCharacter(THREE, e.isBoss
+            ? { body: e.color || 0x141820, sash: 0xef4444, turban: e.turban || 0xf59e0b, kalgi: true }
+            : { body: 0x166534, sash: 0xd1d5db, turban: 0xe5e7eb, kalgi: false }
+          );
+          m.scale.setScalar(e.scale || 1); m.userData.e = e; scene.add(m); enemyMeshes.push(m);
+        });
+      }
+      function syncAllies() {
+        allyMeshes.forEach(m => scene.remove(m)); allyMeshes = [];
+        state.allies.forEach(a => {
+          const m = makeCharacter(THREE, { body: 0xb45309, sash: 0xff7b1c, turban: 0xfbbf24, kalgi: false });
+          m.scale.setScalar(0.95); m.userData.a = a; scene.add(m); allyMeshes.push(m);
+        });
+      }
+
+      state.api = {
+        rebuildChapter: (ch) => {
+          sky.material.uniforms.topColor.value.setHex(ch.skyTop);
+          sky.material.uniforms.botColor.value.setHex(ch.skyBot);
+          scene.fog = new THREE.FogExp2(ch.skyBot, 0.0085);
+          groundMat.color.setHex(ch.ground);
+          wallMat.color.setHex(ch.wall);
+          templeHolder.visible = ch.temple;
+          syncEnemies(); syncAllies();
+        },
+        syncEnemies,
+        setHeroStyle: (h) => heroMesh.userData.matBody.color.setHex(h === "sambhaji" ? 0x7f1d1d : 0x9b1c1c)
+      };
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+      });
+
+      let last = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        step(dt);
+
+        const moving = !state.paused && (Math.hypot(state.joy.dx, state.joy.dy) > 0.05 || state.keys["KeyW"] || state.keys["KeyS"] || state.keys["KeyA"] || state.keys["KeyD"]);
+        const swing = moving ? Math.sin(now * 0.015) : 0;
+
+        horseHolder.visible = state.mounted;
+        horseHolder.position.set(state.x, moving ? Math.abs(swing) * 0.16 : 0, state.z);
+        horseHolder.rotation.y = state.yaw;
+        horseMesh.userData.legs.forEach((l, i) => l.rotation.x = moving ? swing * (i % 2 ? -0.6 : 0.6) : 0);
+        horseMesh.userData.tail.rotation.z = Math.sin(now * 0.009) * 0.25;
+
+        heroHolder.position.set(state.x, state.mounted ? 1.25 : 0, state.z);
+        heroHolder.rotation.y = state.yaw;
+        heroMesh.userData.legL.rotation.x = !state.mounted && moving ? swing * 0.55 : 0;
+        heroMesh.userData.legR.rotation.x = !state.mounted && moving ? -swing * 0.55 : 0;
+        heroMesh.userData.sword.rotation.x = state.slashTimer > 0 ? Math.PI * 0.95 : (state.blocking ? 0.2 : Math.PI / 3);
+        heroMesh.userData.shield.position.z = state.blocking ? 0.62 : 0.2;
+        heroMesh.userData.cape.rotation.x = 0.18 + Math.sin(now * 0.012) * (moving ? 0.24 : 0.06);
+
+        flag.rotation.y = Math.sin(now * 0.005) * 0.25;
+
+        slashArcs.forEach((arc, i) => {
+          const s = state.slashes[i];
+          if (!s) { arc.material.opacity = 0; return; }
+          arc.position.set(s.x, 1.45, s.z);
+          arc.rotation.z = -s.yaw + Math.PI / 2;
+          arc.scale.setScalar(1.35 - s.life * 0.45);
+          arc.material.opacity = s.life * 0.85;
+        });
+
+        enemyMeshes.forEach(m => {
+          const e = m.userData.e; m.visible = e.alive; if (!e.alive) return;
+          m.position.set(e.x, 0, e.z); m.rotation.y = e.yaw;
+          m.userData.matBody.emissive.setHex(e.hit > 0 ? 0xbb2200 : 0x000000);
+        });
+        allyMeshes.forEach(m => { const a = m.userData.a; m.position.set(a.x, 0, a.z); m.rotation.y = a.yaw; });
+
+        const presets = [
+          { d: state.mounted ? 11.5 : 8.2, h: state.mounted ? 5.8 : 4.2 },
+          { d: 15.5, h: 8.2 },
+          { d: 21.5, h: 14.8 }
+        ];
+        const p = presets[state.camMode];
+        camera.position.set(state.x - Math.sin(state.camYaw) * p.d, p.h, state.z - Math.cos(state.camYaw) * p.d);
+        camera.lookAt(state.x, 2.0, state.z);
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(loop);
+      }
+
+      loadChapter(0);
+      requestAnimationFrame(loop);
+    }
+
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+    s.onload = () => { if (window.THREE) start3D(); };
+    document.head.appendChild(s);
+  })();
+  </script>
+</body>
+</html>
