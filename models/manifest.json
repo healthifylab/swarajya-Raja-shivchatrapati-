@@ -1,0 +1,183 @@
+{
+  "title": "SWARAJYA expanded 3D asset library",
+  "format": "glTF Binary (.glb)",
+  "units": "approximate meters; Y-up",
+  "assets": [
+    {
+      "file": "props/arrow_bundle.glb",
+      "size_bytes": 9512
+    },
+    {
+      "file": "props/clay_water_pot.glb",
+      "size_bytes": 2688
+    },
+    {
+      "file": "props/supply_crate.glb",
+      "size_bytes": 2984
+    },
+    {
+      "file": "props/bhagwa_saffron_flag.glb",
+      "size_bytes": 2860
+    },
+    {
+      "file": "props/nashik_dhol.glb",
+      "size_bytes": 5048
+    },
+    {
+      "file": "props/deccan_cannon.glb",
+      "size_bytes": 9876
+    },
+    {
+      "file": "weapons/maratha_talwar.glb",
+      "size_bytes": 3924
+    },
+    {
+      "file": "weapons/bhala_spear.glb",
+      "size_bytes": 2912
+    },
+    {
+      "file": "weapons/dhal_shield.glb",
+      "size_bytes": 39120
+    },
+    {
+      "file": "environment/fort_main_gate.glb",
+      "size_bytes": 3636
+    },
+    {
+      "file": "environment/grass_patch.glb",
+      "size_bytes": 4664
+    },
+    {
+      "file": "environment/war_horse.glb",
+      "size_bytes": 68780
+    },
+    {
+      "file": "environment/stone_well.glb",
+      "size_bytes": 3796
+    },
+    {
+      "file": "environment/thorny_bush.glb",
+      "size_bytes": 6168
+    },
+    {
+      "file": "environment/wooden_palisade.glb",
+      "size_bytes": 10412
+    },
+    {
+      "file": "environment/palm_tree.glb",
+      "size_bytes": 15400
+    },
+    {
+      "file": "environment/banyan_tree.glb",
+      "size_bytes": 17864
+    },
+    {
+      "file": "environment/basalt_rock_cluster.glb",
+      "size_bytes": 4296
+    },
+    {
+      "file": "environment/mughal_camp_tent.glb",
+      "size_bytes": 4560
+    },
+    {
+      "file": "environment/fort_bastion.glb",
+      "size_bytes": 9496
+    },
+    {
+      "file": "environment/sahyadri_mountain_cluster.glb",
+      "size_bytes": 7972
+    },
+    {
+      "file": "environment/dry_tree.glb",
+      "size_bytes": 3496
+    },
+    {
+      "file": "environment/sahyadri_tree.glb",
+      "size_bytes": 17852
+    },
+    {
+      "file": "environment/mahadev_temple.glb",
+      "size_bytes": 9964
+    },
+    {
+      "file": "environment/deccan_village_hut.glb",
+      "size_bytes": 3360
+    },
+    {
+      "file": "environment/fort_wall_segment.glb",
+      "size_bytes": 6768
+    },
+    {
+      "file": "characters/hambirrao.glb",
+      "size_bytes": 114208
+    },
+    {
+      "file": "characters/maratha_spearman.glb",
+      "size_bytes": 90540
+    },
+    {
+      "file": "characters/rustam_zaman.glb",
+      "size_bytes": 91512
+    },
+    {
+      "file": "characters/mughal_archer.glb",
+      "size_bytes": 90948
+    },
+    {
+      "file": "characters/shaista_khan.glb",
+      "size_bytes": 91812
+    },
+    {
+      "file": "characters/aurangzeb.glb",
+      "size_bytes": 93888
+    },
+    {
+      "file": "characters/jijabai.glb",
+      "size_bytes": 81780
+    },
+    {
+      "file": "characters/afzal_khan.glb",
+      "size_bytes": 91984
+    },
+    {
+      "file": "characters/mughal_infantry.glb",
+      "size_bytes": 90716
+    },
+    {
+      "file": "characters/kartalab_khan.glb",
+      "size_bytes": 91988
+    },
+    {
+      "file": "characters/sambhaji.glb",
+      "size_bytes": 119612
+    },
+    {
+      "file": "characters/maratha_bargir_cavalryman.glb",
+      "size_bytes": 91540
+    },
+    {
+      "file": "characters/mughal_cavalryman.glb",
+      "size_bytes": 91816
+    },
+    {
+      "file": "characters/jaswant_singh.glb",
+      "size_bytes": 91984
+    },
+    {
+      "file": "characters/shivaji.glb",
+      "size_bytes": 114996
+    },
+    {
+      "file": "characters/mavla.glb",
+      "size_bytes": 103912
+    },
+    {
+      "file": "characters/adilsahi_soldier.glb",
+      "size_bytes": 90540
+    },
+    {
+      "file": "characters/siddi_soldier.glb",
+      "size_bytes": 91364
+    }
+  ]
+}
