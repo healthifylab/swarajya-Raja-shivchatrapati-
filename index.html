@@ -1,369 +1,117 @@
 <!doctype html>
 <html lang="mr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-  <title>SWARAJYA — v12</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-    html, body {
-      margin: 0; width: 100%; height: 100%; overflow: hidden;
-      background: #0d121a; color: #f4ece1; font-family: system-ui, sans-serif;
-      touch-action: none; overscroll-behavior: none;
-    }
-    canvas#game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 1; pointer-events: none; }
-    .screen { position: fixed; inset: 0; z-index: 20; background: radial-gradient(circle at 50% 0%, #2a1810, #07080b 70%); display: flex; flex-direction: column; padding: 14px; overflow-y: auto; }
-    .hidden { display: none !important; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .gold { color: #f0a830; font-weight: 800; letter-spacing: 2px; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
-    .card { background: #14151c; border: 1px solid rgba(255,255,255,.15); border-radius: 12px; padding: 12px; color: #f4ece1; text-align: left; }
-    .card.sel { border-color: #f0a830; background: #261d12; }
-    .list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
-    .row { display: flex; gap: 10px; margin-top: auto; padding-top: 10px; }
-    button { font: inherit; cursor: pointer; touch-action: none; }
-    .btn { padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: #1b1d24; color: #f4ece1; font-weight: 700; }
-    .btn-gold { flex: 1; background: linear-gradient(90deg, #d88f21, #f3ba4e); color: #191207; border: 0; font-weight: 800; }
-    .hud { position: fixed; inset: 0; z-index: 25; display: none; pointer-events: none; }
-    .hud.on { display: block; }
-    .hud-top { position: fixed; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; background: rgba(13,14,18,.86); border: 1px solid rgba(240,168,48,.35); border-radius: 12px; padding: 10px 12px; pointer-events: auto; }
-    .hud-bot { position: fixed; left: 12px; right: 12px; bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: auto; }
-    .pad { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: 245px; }
-    .atk { background: #b8441f; color: #fff; border: 2px solid #f0a830; border-radius: 99px; padding: 15px 18px; font-weight: 800; }
-    #errBox { position: fixed; left: 8px; right: 8px; bottom: 86px; z-index: 999; background: #3b260c; color: #ffe5b4; border: 1px solid #f0a830; border-radius: 8px; padding: 7px 9px; font-size: 11px; font-family: monospace; display: none; white-space: pre-wrap; }
-    #tag { position: fixed; right: 8px; bottom: 4px; z-index: 999; font-size: 10px; color: #f0a830; font-family: monospace; pointer-events: none; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SWARAJYA — Mobile Build</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d121a;color:#f4ece1;font-family:system-ui,sans-serif;touch-action:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1}
+.screen{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 0%,#382012,#080a0e 72%);display:flex;flex-direction:column;padding:14px;overflow:auto}
+.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.gold{color:#f0a830;font-weight:800;letter-spacing:2px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.card{background:#141923;border:1px solid #ffffff2b;border-radius:12px;padding:12px;color:#f4ece1;text-align:left;min-height:58px}
+.card.sel{border-color:#f0a830;background:#302113}.list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.row{display:flex;gap:10px;margin-top:auto;padding-top:10px;align-items:center}
+button{font:inherit;cursor:pointer;touch-action:manipulation}.btn{padding:12px 14px;border-radius:10px;border:1px solid #ffffff38;background:#1b1d24;color:#f4ece1;font-weight:700}
+.btn-gold{flex:1;background:linear-gradient(90deg,#d88f21,#f3ba4e);color:#191207;border:0;font-weight:900}
+.hud{position:fixed;inset:0;z-index:25;display:none;pointer-events:none}.hud.on{display:block}
+.hud-top{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;background:#0d0e12dc;border:1px solid #f0a83066;border-radius:12px;padding:10px 12px;pointer-events:auto}
+.hud-bot{position:fixed;left:12px;right:12px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:auto;gap:8px}
+.pad{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:245px}.atk{background:#b8441f;color:white;border:2px solid #f0a830;border-radius:99px;padding:15px 17px;font-weight:900}
+#errBox{position:fixed;left:8px;right:8px;bottom:90px;z-index:999;background:#3b260c;color:#ffe5b4;border:1px solid #f0a830;border-radius:8px;padding:7px 9px;font-size:11px;font-family:monospace;display:none;white-space:pre-wrap}
+#tag{position:fixed;right:8px;bottom:4px;z-index:999;font-size:10px;color:#f0a830;font-family:monospace;pointer-events:none}
+@media(max-width:420px){.hud-bot{left:7px;right:7px}.hud-bot .btn{padding:10px 11px}.atk{padding:13px 13px}.pad{max-width:175px}}
+</style>
 </head>
 <body>
-  <canvas id="game"></canvas>
-  <div id="errBox"></div>
-  <div id="tag">v12-stable</div>
+<canvas id="game"></canvas><div id="errBox"></div><div id="tag">SWARAJYA · MOBILE BUILD</div>
 
-  <section id="heroScreen" class="screen">
-    <div class="top"><div class="gold">SWARAJYA</div><div>5 CHAPTERS</div></div>
-    <div style="font-size:11px;color:#f0a830">CHOOSE YOUR HERO</div>
-    <h1 style="margin:4px 0 8px;font-size:24px">WHO RIDES TONIGHT?</h1>
-    <div id="heroGrid" class="grid"></div>
-    <p id="heroDesc" style="font-size:12px;color:#cfc6b8"></p>
-    <div class="row">
-      <button id="skipHero" class="btn" type="button">SKIP</button>
-      <button id="toCamp" class="btn btn-gold" type="button">CHAPTERS ›</button>
-    </div>
-  </section>
+<section id="heroScreen" class="screen">
+ <div class="top"><div class="gold">SWARAJYA</div><div>5 CHAPTERS</div></div>
+ <div style="font-size:11px;color:#f0a830">CHOOSE YOUR HERO</div>
+ <h1 style="margin:4px 0 8px;font-size:24px">WHO RIDES TONIGHT?</h1>
+ <div id="heroGrid" class="grid"></div><p id="heroDesc" style="font-size:12px;color:#cfc6b8"></p>
+ <div class="row"><button id="skipHero" class="btn">SKIP</button><button id="toCamp" class="btn btn-gold">CHAPTERS ›</button></div>
+</section>
 
-  <section id="campScreen" class="screen hidden">
-    <div class="top"><div class="gold">SWARAJYA</div><div>5 CHAPTERS</div></div>
-    <div style="font-size:11px;color:#f0a830">THE CAMPAIGN</div>
-    <h1 style="margin:4px 0 8px;font-size:24px">FIVE FIELDS OF WAR</h1>
-    <div id="chList" class="list"></div>
-    <p id="chDesc" style="font-size:12px;color:#cfc6b8"></p>
-    <div class="row">
-      <button id="backHero" class="btn" type="button">BACK</button>
-      <button id="enterField" class="btn btn-gold" type="button">ENTER THE FIELD ›</button>
-    </div>
-  </section>
+<section id="campScreen" class="screen hidden">
+ <div class="top"><div class="gold">SWARAJYA</div><div>5 CHAPTERS</div></div>
+ <div style="font-size:11px;color:#f0a830">THE CAMPAIGN</div><h1 style="margin:4px 0 8px;font-size:24px">FIVE FIELDS OF WAR</h1>
+ <div id="chList" class="list"></div><p id="chDesc" style="font-size:12px;color:#cfc6b8"></p>
+ <div class="row"><button id="backHero" class="btn">BACK</button><button id="enterField" class="btn btn-gold">ENTER THE FIELD ›</button></div>
+</section>
 
-  <div id="hud" class="hud">
-    <div class="hud-top">
-      <div><b id="hudTitle">SHIVNERI</b> · <span id="hudObj">0/5</span> · <small id="glbStatus" style="color:#f0a830">BOOT</small></div>
-      <button id="btnMenu" class="btn" style="padding:6px 10px" type="button">MENU</button>
-    </div>
-    <div class="hud-bot">
-      <div style="display:flex;gap:6px">
-        <button id="btnL" class="btn" type="button">◀</button>
-        <button id="btnU" class="btn" type="button">▲</button>
-        <button id="btnD" class="btn" type="button">▼</button>
-        <button id="btnR" class="btn" type="button">▶</button>
-      </div>
-      <div class="pad">
-        <button id="btnCam" class="btn" type="button">CAM</button>
-        <button id="btnHorse" class="btn" type="button">HORSE</button>
-        <button id="btnJump" class="btn" type="button">JUMP</button>
-        <button id="btnAtk" class="atk" type="button">⚔ STRIKE</button>
-      </div>
-    </div>
-  </div>
+<div id="hud" class="hud">
+ <div class="hud-top"><div><b id="hudTitle">SHIVNERI</b> · <span id="hudObj">Patrol 0/5</span> · <small id="glbStatus" style="color:#f0a830">LOADING</small></div><button id="btnMenu" class="btn" style="padding:6px 10px">MENU</button></div>
+ <div class="hud-bot">
+  <div style="display:flex;gap:5px"><button id="btnL" class="btn">◀</button><button id="btnU" class="btn">▲</button><button id="btnD" class="btn">▼</button><button id="btnR" class="btn">▶</button></div>
+  <div class="pad"><button id="btnCam" class="btn">CAM</button><button id="btnHorse" class="btn">HORSE</button><button id="btnJump" class="btn">JUMP</button><button id="btnAtk" class="atk">⚔ STRIKE</button></div>
+ </div>
+</div>
 
-  <script>
-    (function () {
-      document.addEventListener('contextmenu', (e) => e.preventDefault());
-      const errBox = document.getElementById('errBox');
-      const statusEl = document.getElementById('glbStatus');
-      const showNote = (m) => { errBox.style.display = 'block'; errBox.textContent = String(m); };
-
-      const HEROES = [
-        { id: 'shivaji', name: 'Shivaji Raje', role: 'Founder', hp: 120, desc: 'Balanced blade, unbreakable will.' },
-        { id: 'sambhaji', name: 'Sambhaji Raje', role: "Lion's Cub", hp: 135, desc: 'Fearless warrior-prince.' },
-        { id: 'hambirrao', name: 'Hambirrao Mohite', role: 'Sarsenapati', hp: 130, desc: 'Leads the Maratha cavalry.' },
-        { id: 'jijabai', name: 'Rajmata Jijabai', role: 'Iron Mother', hp: 110, desc: 'Swift and resolute.' },
-        { id: 'mavla', name: 'Mavla', role: 'Sahyadri', hp: 115, desc: 'Agile fort warrior.' }
-      ];
-      const CHAPTERS = [
-        { num: 'I', name: 'Shivneri', count: 5, enemy: 'adilsahi_soldier', horse: false, desc: 'Break the Adilshahi patrol at Shivneri.' },
-        { num: 'II', name: 'Pratapgad', count: 6, enemy: 'adilsahi_soldier', horse: false, desc: 'Hold the ridge at Pratapgad.' },
-        { num: 'III', name: 'Pavankhind', count: 6, enemy: 'mughal_archer', horse: true, desc: 'Break the encirclement at Pavankhind.' },
-        { num: 'IV', name: 'Lal Mahal', count: 6, enemy: 'mughal_infantry', horse: false, desc: 'Strike swift in the courtyard.' },
-        { num: 'V', name: 'Raigad', count: 7, enemy: 'mughal_cavalryman', horse: true, desc: 'Defend the throne of Raigad.' }
-      ];
-
-      let heroIdx = 0, chIdx = 0, dead = 0, camMode = 0, mounted = false;
-      const move = { x: 0, z: 0 };
-      const api = { jump: null, strike: null, mount: null, hero: null, chapter: null };
-
-      const heroGrid = document.getElementById('heroGrid');
-      HEROES.forEach((h, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'card' + (i === 0 ? ' sel' : '');
-        b.innerHTML = `<b>${h.name}</b><div style="font-size:11px;color:#a69c8e">${h.role} · HP ${h.hp}</div>`;
-        b.addEventListener('click', () => {
-          heroIdx = i;
-          [...heroGrid.children].forEach((el, idx) => el.classList.toggle('sel', idx === i));
-          document.getElementById('heroDesc').textContent = h.desc;
-          if (api.hero) api.hero(h);
-        });
-        heroGrid.appendChild(b);
-      });
-      document.getElementById('heroDesc').textContent = HEROES[0].desc;
-
-      const chList = document.getElementById('chList');
-      CHAPTERS.forEach((c, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'row card' + (i === 0 ? ' sel' : '');
-        b.innerHTML = `<span class="gold">${c.num}</span><div><b>${c.name}</b><div style="font-size:11px;color:#a69c8e">${c.desc}</div></div>`;
-        b.addEventListener('click', () => {
-          chIdx = i;
-          [...chList.children].forEach((el, idx) => el.classList.toggle('sel', idx === i));
-          document.getElementById('chDesc').textContent = c.desc;
-        });
-        chList.appendChild(b);
-      });
-      document.getElementById('chDesc').textContent = CHAPTERS[0].desc;
-
-      const goCamp = () => {
-        document.getElementById('heroScreen').classList.add('hidden');
-        document.getElementById('campScreen').classList.remove('hidden');
-      };
-      document.getElementById('skipHero').addEventListener('click', goCamp);
-      document.getElementById('toCamp').addEventListener('click', goCamp);
-      document.getElementById('backHero').addEventListener('click', () => {
-        document.getElementById('campScreen').classList.add('hidden');
-        document.getElementById('heroScreen').classList.remove('hidden');
-      });
-      document.getElementById('enterField').addEventListener('click', () => {
-        dead = 0;
-        const ch = CHAPTERS[chIdx];
-        mounted = ch.horse;
-        document.getElementById('hudTitle').textContent = `${ch.num}. ${ch.name.toUpperCase()}`;
-        document.getElementById('hudObj').textContent = `Patrol ${dead}/${ch.count}`;
-        document.getElementById('campScreen').classList.add('hidden');
-        document.getElementById('hud').classList.add('on');
-        if (api.chapter) api.chapter(ch);
-      });
-      document.getElementById('btnMenu').addEventListener('click', () => {
-        document.getElementById('hud').classList.remove('on');
-        document.getElementById('campScreen').classList.remove('hidden');
-      });
-
-      const bindHold = (id, dx, dz) => {
-        const el = document.getElementById(id);
-        const on = (e) => { e.preventDefault(); move.x = dx; move.z = dz; };
-        const off = (e) => { e.preventDefault(); move.x = 0; move.z = 0; };
-        el.addEventListener('pointerdown', on);
-        el.addEventListener('pointerup', off);
-        el.addEventListener('pointercancel', off);
-        el.addEventListener('pointerleave', off);
-      };
-      bindHold('btnL', -1, 0); bindHold('btnR', 1, 0); bindHold('btnU', 0, -1); bindHold('btnD', 0, 1);
-
-      document.getElementById('btnCam').addEventListener('click', () => { camMode = (camMode + 1) % 3; });
-      document.getElementById('btnHorse').addEventListener('click', () => { mounted = !mounted; if (api.mount) api.mount(mounted); });
-      document.getElementById('btnJump').addEventListener('click', () => { if (api.jump) api.jump(); });
-      document.getElementById('btnAtk').addEventListener('click', () => {
-        const ch = CHAPTERS[chIdx];
-        if (dead < ch.count) dead++;
-        document.getElementById('hudObj').textContent = `Patrol ${dead}/${ch.count}`;
-        if (api.strike) api.strike();
-      });
-
-      function startScene(THREE, GLTFLoader) {
-        try {
-          const loader = GLTFLoader ? new GLTFLoader() : null;
-          const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('game'), antialias: true });
-          renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-          renderer.setSize(innerWidth, innerHeight, false);
-          if (THREE.ACESFilmicToneMapping) {
-            renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.25;
-          }
-
-          const scene = new THREE.Scene();
-          scene.background = new THREE.Color(0x0f1826);
-          scene.fog = new THREE.FogExp2(0x132030, 0.018);
-
-          const camera = new THREE.PerspectiveCamera(60, innerWidth / Math.max(1, innerHeight), 0.1, 260);
-          scene.add(new THREE.HemisphereLight(0xa8c2eb, 0x261d14, 1.3));
-          const moonLight = new THREE.DirectionalLight(0xdbe8ff, 1.3);
-          moonLight.position.set(-22, 36, -24);
-          scene.add(moonLight);
-
-          const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), new THREE.MeshStandardMaterial({ color: 0x24331f, roughness: 0.92 }));
-          ground.rotation.x = -Math.PI / 2;
-          scene.add(ground);
-
-          const bladeGeo = new THREE.ConeGeometry(0.12, 0.95, 3); bladeGeo.translate(0, 0.47, 0);
-          const grass = new THREE.InstancedMesh(bladeGeo, new THREE.MeshStandardMaterial({ color: 0x456934 }), 420);
-          const dummy = new THREE.Object3D();
-          const gData = [];
-          for (let i = 0; i < 420; i++) {
-            const x = (Math.random() - 0.5) * 80, z = (Math.random() - 0.5) * 80, ph = Math.random() * 6.28;
-            gData.push({ x, z, ph });
-            dummy.position.set(x, 0, z); dummy.rotation.y = ph; dummy.updateMatrix(); grass.setMatrixAt(i, dummy.matrix);
-          }
-          scene.add(grass);
-
-          const wallMat = new THREE.MeshStandardMaterial({ color: 0x4a433d, roughness: 0.9 });
-          const wallL = new THREE.Mesh(new THREE.BoxGeometry(20, 6.5, 2.6), wallMat); wallL.position.set(-14, 3.25, -20); scene.add(wallL);
-          const wallR = new THREE.Mesh(new THREE.BoxGeometry(20, 6.5, 2.6), wallMat); wallR.position.set(14, 3.25, -20); scene.add(wallR);
-          const flagMesh = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1), new THREE.MeshBasicMaterial({ color: 0xf06514, side: THREE.DoubleSide }));
-          flagMesh.position.set(2.1, 15.5, -20); scene.add(flagMesh);
-
-          const makeRigFallback = (color, cloakColor) => {
-            const g = new THREE.Group();
-            const body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 1.05, 8), new THREE.MeshStandardMaterial({ color })); body.position.y = 1.05; g.add(body);
-            const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.9), new THREE.MeshStandardMaterial({ color: cloakColor, side: THREE.DoubleSide })); cape.position.set(0, 1.0, -0.24); cape.rotation.x = 0.2; g.add(cape);
-            const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 10, 10), new THREE.MeshStandardMaterial({ color: 0xb98055 })); head.position.y = 1.76; g.add(head);
-            const pheta = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.42, 8), new THREE.MeshStandardMaterial({ color: cloakColor })); pheta.position.y = 2.02; g.add(pheta);
-            return g;
-          };
-
-          const fitModel = (m, targetH) => {
-            const box = new THREE.Box3().setFromObject(m);
-            const sz = new THREE.Vector3(); box.getSize(sz);
-            if (sz.y > 0.001) { m.scale.setScalar(targetH / sz.y); box.setFromObject(m); }
-            const c = new THREE.Vector3(); box.getCenter(c);
-            m.position.set(-c.x, -box.min.y, -c.z);
-          };
-
-          const loadGLB = (url, targetH, holder, color, cloak, onDone) => {
-            holder.clear();
-            holder.add(makeRigFallback(color, cloak));
-            if (!loader) { if (onDone) onDone(false); return; }
-            loader.load(
-              url,
-              (gltf) => {
-                const obj = gltf.scene || (gltf.scenes && gltf.scenes[0]);
-                if (!obj) return;
-                fitModel(obj, targetH);
-                holder.clear();
-                holder.add(obj);
-                if (onDone) onDone(true);
-              },
-              undefined,
-              () => { if (onDone) onDone(false); }
-            );
-          };
-
-          const player = new THREE.Group(); player.position.set(0, 0, 12); scene.add(player);
-          const heroHolder = new THREE.Group(); player.add(heroHolder);
-          const horseHolder = new THREE.Group(); horseHolder.visible = false; player.add(horseHolder);
-
-          loadGLB('models/environment/war_horse.glb', 2.4, horseHolder, 0x4f2c19, 0x3b2314, (ok) => {
-            statusEl.textContent = ok ? 'GLB OK' : 'GLB FB';
-          });
-          const setHero = (h) => loadGLB(`models/characters/${h.id}.glb`, 2.6, heroHolder, 0x3b2c20, 0xe66a1d, (ok) => {
-            statusEl.textContent = ok ? 'GLB OK' : 'GLB FB';
-          });
-          setHero(HEROES[0]);
-          api.hero = setHero;
-          api.mount = (m) => { horseHolder.visible = m; heroHolder.position.y = m ? 1.15 : 0; };
-
-          const enemyGroup = new THREE.Group(); scene.add(enemyGroup);
-          api.chapter = (ch) => {
-            player.position.set(0, 0, 12);
-            api.mount(ch.horse);
-            enemyGroup.clear();
-            for (let i = 0; i < ch.count; i++) {
-              const eh = new THREE.Group();
-              eh.position.set((i - (ch.count - 1) / 2) * 4.5, 0, -4 - (i % 2) * 3.5);
-              enemyGroup.add(eh);
-              loadGLB(`models/characters/${ch.enemy}.glb`, 2.5, eh, 0x3b2a47, 0x5c2028);
-            }
-          };
-
-          let vy = 0, onGround = true, t = 0;
-          api.jump = () => { if (onGround) { vy = 10; onGround = false; } };
-          api.strike = () => { player.rotation.y += 0.65; };
-
-          addEventListener('resize', () => {
-            camera.aspect = innerWidth / Math.max(1, innerHeight);
-            camera.updateProjectionMatrix();
-            renderer.setSize(innerWidth, innerHeight, false);
-          });
-
-          let last = performance.now();
-          const loop = (now) => {
-            const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
-            for (let i = 0; i < gData.length; i++) {
-              const d = gData[i];
-              dummy.position.set(d.x, 0, d.z);
-              dummy.rotation.set(0, d.ph, Math.sin(t * 2.2 + d.ph) * 0.22);
-              dummy.updateMatrix();
-              grass.setMatrixAt(i, dummy.matrix);
-            }
-            grass.instanceMatrix.needsUpdate = true;
-            flagMesh.rotation.y = Math.sin(t * 3.2) * 0.16;
-
-            player.position.x = Math.max(-35, Math.min(35, player.position.x + move.x * 8.5 * dt));
-            player.position.z = Math.max(-14, Math.min(35, player.position.z + move.z * 8.5 * dt));
-            if (Math.hypot(move.x, move.z) > 0.1) player.rotation.y = Math.atan2(move.x, move.z);
-
-            if (!onGround) {
-              vy -= 25 * dt;
-              player.position.y += vy * dt;
-              if (player.position.y <= 0) { player.position.y = 0; vy = 0; onGround = true; }
-            }
-
-            const offY = camMode === 0 ? 4.8 : camMode === 1 ? 9.5 : 3.4;
-            const offZ = camMode === 0 ? 10.5 : camMode === 1 ? 15 : 6.2;
-            camera.position.lerp(new THREE.Vector3(player.position.x + 1.2, player.position.y + offY, player.position.z + offZ), 0.12);
-            camera.lookAt(player.position.x, player.position.y + 1.6, player.position.z - 4);
-            renderer.render(scene, camera);
-            requestAnimationFrame(loop);
-          };
-          requestAnimationFrame(loop);
-        } catch (err) {
-          statusEl.textContent = '3D ERR';
-          showNote(err && err.message ? err.message : err);
-        }
-      }
-
-      const loadScript = (src) => new Promise((res, rej) => {
-        const s = document.createElement('script'); s.src = src; s.async = true;
-        s.onload = res; s.onerror = rej; document.head.appendChild(s);
-      });
-
-      const cdns = [
-        ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/loaders/GLTFLoader.js'],
-        ['https://unpkg.com/three@0.160.0/build/three.min.js', 'https://unpkg.com/three@0.160.0/examples/js/loaders/GLTFLoader.js']
-      ];
-
-      (async () => {
-        for (const [tUrl, lUrl] of cdns) {
-          try {
-            await loadScript(tUrl);
-            try { await loadScript(lUrl); } catch (_) {}
-            if (window.THREE) {
-              startScene(window.THREE, window.THREE.GLTFLoader || null);
-              return;
-            }
-          } catch (_) {}
-        }
- 
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), err=$('errBox'), status=$('glbStatus');
+const note=m=>{err.style.display='block';err.textContent=String(m)};
+const HEROES=[
+{id:'shivaji',name:'Shivaji Raje',role:'Founder',hp:120,desc:'Balanced blade, unbreakable will.'},
+{id:'sambhaji',name:'Sambhaji Raje',role:"Lion's Cub",hp:135,desc:'Fearless warrior-prince.'},
+{id:'hambirrao',name:'Hambirrao Mohite',role:'Sarsenapati',hp:130,desc:'Leads the Maratha cavalry.'},
+{id:'jijabai',name:'Rajmata Jijabai',role:'Iron Mother',hp:110,desc:'Swift and resolute.'},
+{id:'mavla',name:'Mavla',role:'Sahyadri',hp:115,desc:'Agile fort warrior.'}];
+const CHAPTERS=[
+{num:'I',name:'Shivneri',count:5,enemy:'adilsahi_soldier',horse:false,desc:'Break the Adilshahi patrol at Shivneri.'},
+{num:'II',name:'Pratapgad',count:6,enemy:'adilsahi_soldier',horse:false,desc:'Hold the ridge at Pratapgad.'},
+{num:'III',name:'Pavankhind',count:6,enemy:'mughal_archer',horse:true,desc:'Break the encirclement at Pavankhind.'},
+{num:'IV',name:'Lal Mahal',count:6,enemy:'mughal_infantry',horse:false,desc:'Strike swift in the courtyard.'},
+{num:'V',name:'Raigad',count:7,enemy:'mughal_cavalryman',horse:true,desc:'Defend the throne of Raigad.'}];
+let heroIdx=0,chIdx=0,kills=0,camMode=0,mounted=false,THREE=null,player=null,heroHolder=null,horseHolder=null,enemies=[],scene=null,camera=null,renderer=null,move={x:0,z:0},vy=0,onGround=true,last=0;
+const api={};
+function showCamp(){$('heroScreen').classList.add('hidden');$('campScreen').classList.remove('hidden')}
+HEROES.forEach((h,i)=>{let b=document.createElement('button');b.className='card'+(!i?' sel':'');b.innerHTML=`<b>${h.name}</b><div style="font-size:11px;color:#a69c8e">${h.role} · HP ${h.hp}</div>`;b.onclick=()=>{heroIdx=i;[...$('heroGrid').children].forEach((e,j)=>e.classList.toggle('sel',i===j));$('heroDesc').textContent=h.desc;api.setHero?.(h)};$('heroGrid').appendChild(b)});
+$('heroDesc').textContent=HEROES[0].desc;
+CHAPTERS.forEach((c,i)=>{let b=document.createElement('button');b.className='card'+(!i?' sel':'');b.style.display='flex';b.style.gap='12px';b.innerHTML=`<span class="gold">${c.num}</span><span><b>${c.name}</b><div style="font-size:11px;color:#a69c8e">${c.desc}</div></span>`;b.onclick=()=>{chIdx=i;[...$('chList').children].forEach((e,j)=>e.classList.toggle('sel',i===j));$('chDesc').textContent=c.desc};$('chList').appendChild(b)});
+$('chDesc').textContent=CHAPTERS[0].desc;
+$('skipHero').onclick=showCamp;$('toCamp').onclick=showCamp;
+$('backHero').onclick=()=>{$('campScreen').classList.add('hidden');$('heroScreen').classList.remove('hidden')};
+$('enterField').onclick=()=>{kills=0;const c=CHAPTERS[chIdx];$('hudTitle').textContent=c.num+'. '+c.name.toUpperCase();updateKills();$('campScreen').classList.add('hidden');$('hud').classList.add('on');api.startChapter?.(c)};
+$('btnMenu').onclick=()=>{$('hud').classList.remove('on');$('campScreen').classList.remove('hidden')};
+function updateKills(){$('hudObj').textContent=`Patrol ${kills}/${CHAPTERS[chIdx].count}`}
+function hold(id,x,z){const el=$(id),on=e=>{e.preventDefault();move={x,z}},off=e=>{e.preventDefault();move={x:0,z:0}};el.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(n=>el.addEventListener(n,off))}
+hold('btnL',-1,0);hold('btnR',1,0);hold('btnU',0,-1);hold('btnD',0,1);
+$('btnCam').onclick=()=>camMode=(camMode+1)%3;
+$('btnHorse').onclick=()=>{mounted=!mounted;if(horseHolder)horseHolder.visible=mounted;if(heroHolder)heroHolder.position.y=mounted?1.1:0};
+$('btnJump').onclick=()=>{if(onGround){vy=9;onGround=false}};
+$('btnAtk').onclick=()=>{if(!player)return;player.rotation.y+=0.45;let nearest=null,dist=3.5;for(const e of enemies){if(!e.userData.alive)continue;const d=player.position.distanceTo(e.position);if(d<dist){dist=d;nearest=e}}if(nearest){nearest.userData.alive=false;nearest.visible=false;kills=Math.min(kills+1,CHAPTERS[chIdx].count);updateKills()}};
+function fallback(color,accent){const g=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color}),skin=new THREE.MeshStandardMaterial({color:0xb98055}),cloth=new THREE.MeshStandardMaterial({color:accent});let body=new THREE.Mesh(new THREE.CylinderGeometry(.25,.3,.95,10),mat);body.position.y=1.05;g.add(body);let head=new THREE.Mesh(new THREE.SphereGeometry(.19,12,10),skin);head.position.y=1.72;g.add(head);let turban=new THREE.Mesh(new THREE.CylinderGeometry(.22,.2,.18,10),cloth);turban.position.y=1.88;g.add(turban);let legmat=new THREE.MeshStandardMaterial({color:0x292521});for(let x of [-.12,.12]){let leg=new THREE.Mesh(new THREE.CylinderGeometry(.09,.1,.65,8),legmat);leg.position.set(x,.38,0);g.add(leg)}let sword=new THREE.Mesh(new THREE.BoxGeometry(.055,.75,.08),new THREE.MeshStandardMaterial({color:0xbfc4ca,metalness:.7,roughness:.3}));sword.position.set(.36,1.05,.05);sword.rotation.z=-.25;g.add(sword);return g}
+function fitModel(obj,h){const box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3());if(size.y>.001)obj.scale.setScalar(h/size.y);const b=new THREE.Box3().setFromObject(obj);obj.position.y-=b.min.y;obj.position.x-=(b.min.x+b.max.x)/2;obj.position.z-=(b.min.z+b.max.z)/2}
+function loadModel(url,h,holder,color,accent){holder.clear();holder.add(fallback(color,accent));if(!window.GLTFLoader)return;const loader=new GLTFLoader();loader.load(url,g=>{const obj=g.scene;fitModel(obj,h);holder.clear();holder.add(obj)},undefined,()=>{});}
+function startScene(){
+try{
+renderer=new THREE.WebGLRenderer({canvas:$('game'),antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(innerWidth,innerHeight,false);renderer.outputEncoding=THREE.sRGBEncoding;
+scene=new THREE.Scene();scene.background=new THREE.Color(0x111d2a);scene.fog=new THREE.Fog(0x111d2a,35,115);
+camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,220);
+scene.add(new THREE.HemisphereLight(0xc7d9f5,0x342719,1.5));let sun=new THREE.DirectionalLight(0xffd9a0,1.5);sun.position.set(-20,35,15);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:0x33432b,roughness:1}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const rockmat=new THREE.MeshStandardMaterial({color:0x51483d,roughness:1});
+for(let i=0;i<24;i++){let r=new THREE.Mesh(new THREE.DodecahedronGeometry(2+Math.random()*4,0),rockmat);r.position.set((Math.random()-.5)*100,1+Math.random()*3,-25-Math.random()*65);r.scale.y=.7;scene.add(r)}
+const wallmat=new THREE.MeshStandardMaterial({color:0x51483e});for(let x of [-13,13]){let w=new THREE.Mesh(new THREE.BoxGeometry(17,5,2.4),wallmat);w.position.set(x,2.5,-22);scene.add(w)}
+const flag=new THREE.Group();let pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,8,8),new THREE.MeshStandardMaterial({color:0x49321b}));pole.position.y=4;flag.add(pole);let cloth=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.8),new THREE.MeshStandardMaterial({color:0xf07818,side:THREE.DoubleSide}));cloth.position.set(1.6,6.5,0);flag.add(cloth);flag.position.set(0,0,-21);scene.add(flag);
+player=new THREE.Group();player.position.set(0,0,10);scene.add(player);heroHolder=new THREE.Group();player.add(heroHolder);horseHolder=new THREE.Group();horseHolder.visible=false;player.add(horseHolder);
+api.setHero=h=>loadModel(`models/characters/${h.id}.glb`,2.25,heroHolder,0x473326,0xe16a1c);api.setHero(HEROES[heroIdx]);
+loadModel('models/environment/war_horse.glb',2.2,horseHolder,0x51331f,0x332015);
+api.startChapter=c=>{player.position.set(0,0,10);mounted=c.horse;horseHolder.visible=mounted;heroHolder.position.y=mounted?1.1:0;enemies.forEach(e=>scene.remove(e));enemies=[];for(let i=0;i<c.count;i++){let e=new THREE.Group();e.position.set((i-(c.count-1)/2)*4.2,0,-5-(i%2)*3);scene.add(e);loadModel(`models/characters/${c.enemy}.glb`,2.2,e,0x3b2a47,0x762b25);e.userData.alive=true;enemies.push(e)}};
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.05);if(player){player.position.x=THREE.MathUtils.clamp(player.position.x+move.x*7*dt,-38,38);player.position.z=THREE.MathUtils.clamp(player.position.z+move.z*7*dt,-25,35);if(move.x||move.z)player.rotation.y=Math.atan2(move.x,move.z);if(!onGround){vy-=23*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;vy=0;onGround=true}}let oy=[4.5,8.5,3.2][camMode],oz=[9,14,5.5][camMode];camera.position.lerp(new THREE.Vector3(player.position.x+1,player.position.y+oy,player.position.z+oz),.13);camera.lookAt(player.position.x,player.position.y+1.4,player.position.z-3)}cloth.rotation.y=Math.sin(performance.now()*.0018)*.18;renderer.render(scene,camera)}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false)});
+status.textContent='3D READY';
+}catch(e){status.textContent='3D ERROR';note(e.message||e)}
+}
+function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('Could not load '+src));document.head.appendChild(s)})}
+(async()=>{const versions=[['https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js'],['https://unpkg.com/three@0.128.0/build/three.min.js','https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js']];for(const [threeUrl,loaderUrl] of versions){try{await loadScript(threeUrl);await loadScript(loaderUrl);if(window.THREE&&window.GLTFLoader){startScene();return}}catch(e){console.warn(e)}}status.textContent='3D OFFLINE';note('3D library could not load. Check internet connection and reload. Menu navigation still works.')})();
+})();
+</script>
+</body>
+</html>
