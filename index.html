@@ -91,6 +91,8 @@ function fitModel(obj,h){const box=new THREE.Box3().setFromObject(obj),size=box.
 function loadModel(url,h,holder,color,accent){holder.clear();holder.add(fallback(color,accent));if(!window.THREE || !THREE.GLTFLoader)return;const loader=new THREE.GLTFLoader();loader.load(url,g=>{const obj=g.scene;fitModel(obj,h);holder.clear();holder.add(obj)},undefined,()=>{});}
 function startScene(){
 try{
+THREE=window.THREE;
+if(!THREE || !THREE.WebGLRenderer) throw new Error('Three.js core did not initialize. Please reload with internet enabled.');
 renderer=new THREE.WebGLRenderer({canvas:$('game'),antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(innerWidth,innerHeight,false);renderer.outputEncoding=THREE.sRGBEncoding;
 scene=new THREE.Scene();scene.background=new THREE.Color(0x111d2a);scene.fog=new THREE.Fog(0x111d2a,35,115);
 camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,220);
