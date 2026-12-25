@@ -5,28 +5,39 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#07080b">
   <title>SWARAJYA — The Rise of the Marathas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #07080b;
-      --card: rgba(18, 19, 25, 0.94);
+      --card: rgba(16, 17, 22, 0.92);
       --gold: #f0a830;
       --gold-dim: #b98229;
+      --saffron: #e66a1d;
       --ink: #f4ece1;
       --muted: #a69c8e;
-      --line: rgba(240, 168, 48, 0.35);
+      --line: rgba(240, 168, 48, 0.34);
+      --danger: #d93829;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
       margin: 0; width: 100%; height: 100%; overflow: hidden;
       background: var(--bg); color: var(--ink);
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      touch-action: none; overscroll-behavior: none;
     }
-    canvas#game { display: block; width: 100vw; height: 100dvh; }
+    .font-display { font-family: "Cinzel", Georgia, serif; font-weight: 700; }
+    .font-marathi { font-family: "Tiro Devanagari Marathi", serif; }
+    canvas#game { display: block; width: 100vw; height: 100dvh; touch-action: none; }
     button { font: inherit; cursor: pointer; touch-action: manipulation; }
+
+    @keyframes hitFlash { 0% { opacity: 0.55; } 100% { opacity: 0; } }
+    @keyframes floatUp { 0% { opacity: 0; transform: translateY(6px); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
 
     .screen {
       position: fixed; inset: 0; z-index: 40;
-      background: radial-gradient(circle at 50% 0%, #2a1810 0%, #0d0e12 55%, #07080b 100%);
+      background: radial-gradient(circle at 50% 0%, #2a1810 0%, #0d0e12 52%, #07080b 100%);
       display: flex; flex-direction: column; padding: 14px 14px max(16px, env(safe-area-inset-bottom));
       overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
@@ -35,20 +46,20 @@
     .logo { display: flex; align-items: center; gap: 10px; }
     .logo-badge {
       width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--gold);
-      background: rgba(240,168,48,.14); display: grid; place-items: center; color: var(--gold);
+      background: rgba(240,168,48,.14); display: grid; place-items: center; color: var(--gold); font-size: 16px;
     }
     .logo b { display: block; font-size: 16px; letter-spacing: 3px; color: var(--gold); }
     .logo small { display: block; font-size: 9px; letter-spacing: 1.5px; color: var(--muted); }
-    .chip { border: 1px solid var(--line); border-radius: 99px; padding: 5px 10px; font-size: 10px; color: var(--gold); }
-    .eyebrow { font-size: 10px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin: 6px 0 4px; }
-    .hero-title { font-size: 24px; margin: 0 0 12px; line-height: 1.15; }
+    .chip { border: 1px solid var(--line); border-radius: 99px; padding: 5px 10px; font-size: 10px; letter-spacing: 1px; color: var(--gold); background: rgba(240,168,48,.08); }
+    .eyebrow { font-size: 10px; letter-spacing: 2.2px; color: var(--gold); text-transform: uppercase; margin: 6px 0 4px; }
+    .hero-title { font-size: 24px; letter-spacing: 2px; margin: 0 0 12px; line-height: 1.15; }
 
     .hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
     .hero-card {
       background: var(--card); border: 1px solid rgba(255,255,255,.12);
       border-radius: 14px; padding: 11px; text-align: left; color: var(--ink);
     }
-    .hero-card.sel { border-color: var(--gold); background: linear-gradient(160deg, rgba(240,168,48,.18), rgba(18,19,25,.98)); }
+    .hero-card.sel { border-color: var(--gold); background: linear-gradient(160deg, rgba(240,168,48,.18), rgba(16,17,22,.98)); box-shadow: 0 0 18px rgba(240,168,48,.15); }
     .avatar { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold-dim); background: #2c1e16; display: grid; place-items: center; font-size: 20px; margin-bottom: 6px; }
     .hero-card h3 { margin: 0; font-size: 14px; }
     .role { font-size: 9px; letter-spacing: 1.2px; color: var(--muted); margin: 2px 0 8px; }
@@ -63,7 +74,7 @@
       background: var(--card); border: 1px solid rgba(255,255,255,.12);
       border-radius: 14px; padding: 12px; text-align: left; color: var(--ink);
     }
-    .ch-card.sel { border-color: var(--gold); background: linear-gradient(90deg, rgba(240,168,48,.18), rgba(18,19,25,.96)); }
+    .ch-card.sel { border-color: var(--gold); background: linear-gradient(90deg, rgba(240,168,48,.18), rgba(16,17,22,.96)); }
     .roman { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; border: 1px solid var(--gold-dim); display: grid; place-items: center; color: var(--gold); font-weight: 700; }
     .ch-card h3 { margin: 0; font-size: 15px; }
     .ch-card small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -79,46 +90,66 @@
     .intro-load > div { height: 100%; width: 0%; background: var(--gold); transition: width .2s; }
     .intro-box { position: fixed; left: 12px; right: 12px; bottom: max(18px, env(safe-area-inset-bottom)); background: rgba(16,17,22,.95); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; }
 
+    #hitFlash { position: fixed; inset: 0; pointer-events: none; z-index: 12; background: radial-gradient(circle, transparent 40%, rgba(217,56,41,.55) 100%); opacity: 0; }
+    #hitFlash.flash { animation: hitFlash .32s ease-out; }
+
     .hud { position: fixed; inset: 0; pointer-events: none; display: none; z-index: 20; }
     .hud.on { display: block; }
     .hud-top { position: absolute; top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .obj-panel { background: rgba(13,14,18,.88); border: 1px solid var(--line); border-radius: 14px; padding: 8px 11px; max-width: calc(100vw - 122px); }
-    .vit-bar { height: 5px; background: rgba(255,255,255,.14); border-radius: 99px; overflow: hidden; margin: 4px 0 5px; }
-    .vit-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #e07a1d, #f0b443); }
-    .radar-wrap { width: 92px; height: 92px; border-radius: 50%; border: 1.5px solid var(--gold-dim); background: rgba(10,11,14,.9); overflow: hidden; }
+    .obj-panel { background: rgba(13,14,18,.86); border: 1px solid var(--line); border-radius: 14px; padding: 8px 11px; max-width: calc(100vw - 118px); backdrop-filter: blur(8px); }
+    .vit-row { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); margin: 4px 0 2px; }
+    .vit-bar { height: 5px; background: rgba(255,255,255,.14); border-radius: 99px; overflow: hidden; margin-bottom: 5px; }
+    .vit-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #e07a1d, #f0b443); transition: width .15s; }
+    .radar-wrap { width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid var(--gold-dim); background: rgba(10,11,14,.9); overflow: hidden; }
     .radar-wrap canvas { width: 100%; height: 100%; display: block; }
 
-    .mini-btns { position: absolute; top: 108px; right: 10px; display: flex; gap: 6px; pointer-events: auto; }
-    .round-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: rgba(13,14,18,.88); color: var(--ink); }
+    .boss-wrap { position: absolute; top: 108px; left: 8px; right: 110px; background: rgba(13,14,18,.88); border: 1px solid rgba(217,56,41,.65); border-radius: 10px; padding: 6px 10px; display: none; }
+    .boss-wrap.on { display: block; }
+    .boss-bar { height: 5px; background: rgba(255,255,255,.14); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+    .boss-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #991b1b, #e53e3e); transition: width .15s; }
+
+    .mini-btns { position: absolute; top: 110px; right: 10px; display: flex; gap: 6px; pointer-events: auto; }
+    .round-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: rgba(13,14,18,.88); color: var(--ink); font-size: 13px; display: grid; place-items: center; }
+
+    .lore-toast { position: fixed; left: 10px; top: 162px; max-width: min(280px, 76vw); background: rgba(13,14,18,.9); border-left: 3px solid var(--gold); border-radius: 8px; padding: 8px 11px; font-size: 11px; display: none; animation: floatUp 3s ease forwards; z-index: 22; }
+    .lore-toast.on { display: block; }
+    .lore-toast strong { display: block; font-size: 9.5px; letter-spacing: 1.2px; color: var(--gold); margin-bottom: 2px; }
 
     .hud-bottom { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: flex-end; padding: 0 14px; }
-    .stick { width: 112px; height: 112px; border-radius: 50%; border: 1.5px solid rgba(240,168,48,.45); background: rgba(10,11,14,.75); position: relative; pointer-events: auto; }
-    .nub { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd07a, #b7771d); position: absolute; left: 33px; top: 33px; }
+    .stick { width: 114px; height: 114px; border-radius: 50%; border: 1.5px solid rgba(240,168,48,.45); background: radial-gradient(circle, rgba(240,168,48,.12), rgba(10,11,14,.78) 72%); position: relative; pointer-events: auto; }
+    .nub { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd07a, #b7771d); position: absolute; left: 34px; top: 34px; box-shadow: 0 3px 12px #000a; }
     .pad { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: auto; }
     .pad-row { display: flex; gap: 8px; }
-    .pad-sm { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(240,168,48,.45); background: rgba(13,14,18,.88); color: var(--ink); font-size: 9px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .pad-atk { width: 68px; height: 68px; border-radius: 50%; border: 2px solid var(--gold); background: linear-gradient(145deg, #b8441f, #6e2212); color: #fff; font-size: 10px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .pad-sm { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(240,168,48,.45); background: rgba(13,14,18,.88); color: var(--ink); font-size: 9px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+    .pad-sm span { font-size: 14px; line-height: 1; }
+    .pad-atk { width: 68px; height: 68px; border-radius: 50%; border: 2px solid var(--gold); background: linear-gradient(145deg, #b8441f, #6e2212); color: #fff; font-size: 9.5px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 18px rgba(217,56,41,.35); }
+    .pad-atk span { font-size: 20px; line-height: 1; }
+    .pad-atk:active, .pad-sm:active { transform: scale(.92); }
 
-    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(7,8,11,.86); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(7,8,11,.86); display: none; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(6px); }
     .modal.on { display: flex; }
     .modal-card { width: min(360px, 94vw); background: #121318; border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-align: center; }
-    #buildTag { position: fixed; right: 8px; bottom: 4px; z-index: 99; font-size: 9px; color: rgba(240,168,48,.65); pointer-events: none; font-family: monospace; }
+    .modal-card h2 { margin: 8px 0 6px; font-size: 22px; color: var(--gold); letter-spacing: 2px; }
+    .modal-card p { font-size: 12.5px; color: #cfc6b8; margin: 0 0 16px; }
+    #buildTag { position: fixed; right: 8px; bottom: 4px; z-index: 99; font-size: 9px; color: rgba(240,168,48,.55); pointer-events: none; font-family: monospace; }
   </style>
 </head>
 <body>
   <canvas id="game"></canvas>
-  <div id="buildTag">v6-build</div>
+  <div id="hitFlash"></div>
+  <div id="buildTag">v7-sahyadri</div>
 
+  <!-- 1. HERO SCREEN -->
   <section class="screen" id="heroScreen">
     <div class="top-brand">
       <div class="logo">
         <div class="logo-badge">⚔</div>
-        <div><b>SWARAJYA</b><small>RISE OF THE MARATHAS</small></div>
+        <div><b class="font-display">SWARAJYA</b><small>RISE OF THE MARATHAS</small></div>
       </div>
       <div class="chip">5 CHAPTERS</div>
     </div>
     <div class="eyebrow">CHOOSE YOUR HERO</div>
-    <h1 class="hero-title">WHO RIDES TONIGHT?</h1>
+    <h1 class="hero-title font-display">WHO RIDES TONIGHT?</h1>
     <div class="hero-grid" id="heroGrid"></div>
     <p class="screen-desc" id="heroDesc"></p>
     <div class="nav-row">
@@ -127,16 +158,17 @@
     </div>
   </section>
 
+  <!-- 2. CAMPAIGN SCREEN -->
   <section class="screen hidden" id="campaignScreen">
     <div class="top-brand">
       <div class="logo">
         <div class="logo-badge">⚔</div>
-        <div><b>SWARAJYA</b><small>RISE OF THE MARATHAS</small></div>
+        <div><b class="font-display">SWARAJYA</b><small>RISE OF THE MARATHAS</small></div>
       </div>
       <div class="chip">5 CHAPTERS</div>
     </div>
     <div class="eyebrow">THE CAMPAIGN</div>
-    <h1 class="hero-title">FIVE FIELDS OF WAR</h1>
+    <h1 class="hero-title font-display">FIVE FIELDS OF WAR</h1>
     <div class="ch-list" id="chList"></div>
     <p class="screen-desc" id="chDesc"></p>
     <div class="nav-row">
@@ -145,13 +177,15 @@
     </div>
   </section>
 
+  <!-- 3. INTRO SCREEN -->
   <section id="introScreen">
-    <div style="color:var(--gold);font-size:15px">॥ स्वराज्य ॥</div>
-    <h1 id="introTitle" style="margin:6px 0 0;font-size:28px;letter-spacing:3px">SHIVNERI</h1>
+    <div class="font-marathi" style="color:var(--gold);font-size:15px">॥ स्वराज्य ॥</div>
+    <h1 class="font-display" id="introTitle" style="margin:6px 0 0;font-size:28px;letter-spacing:3px">SHIVNERI</h1>
     <div id="introSub" style="font-size:10px;letter-spacing:2px;color:var(--gold);margin-top:4px"></div>
     <div class="intro-load"><div id="loadFill"></div></div>
     <div id="loadPct" style="font-size:10px;color:var(--muted)">0%</div>
     <div class="intro-box">
+      <div class="avatar" style="margin:0;flex-shrink:0">🚩</div>
       <div style="flex:1">
         <div id="introSpeaker" style="font-size:10px;color:var(--gold);font-weight:700"></div>
         <div id="introQuote" style="font-size:12px;margin-top:2px"></div>
@@ -160,40 +194,58 @@
     </div>
   </section>
 
+  <!-- 4. IN-GAME HUD -->
   <div class="hud" id="hud">
     <div class="hud-top">
       <div class="obj-panel">
         <div style="display:flex;align-items:center;gap:8px">
           <div class="roman" id="hudRoman" style="width:24px;height:24px;font-size:11px">I</div>
-          <div><b id="hudTitle" style="font-size:12px">SHIVNERI</b><div id="hudZone" style="font-size:9px;color:var(--gold)"></div></div>
+          <div><b class="font-display" id="hudTitle" style="font-size:12px">SHIVNERI</b><div id="hudZone" style="font-size:9px;color:var(--gold)"></div></div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:5px"><span>VITALITY</span><span id="hpText">120/120</span></div>
+        <div class="vit-row"><span>VITALITY</span><span id="hpText">120/120</span></div>
         <div class="vit-bar"><div class="vit-fill" id="hpFill"></div></div>
         <div id="hudObj" style="font-size:11px">Break the enemy patrol 0/5</div>
       </div>
       <div class="radar-wrap"><canvas id="radar" width="184" height="184"></canvas></div>
     </div>
-    <div class="mini-btns">
-      <button class="round-btn" id="btnPause" type="button">Ⅱ</button>
+
+    <div class="boss-wrap" id="bossWrap">
+      <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#f6b3a8">
+        <span id="bossName">HAVALDAR</span><span>BOSS</span>
+      </div>
+      <div class="boss-bar"><div class="boss-fill" id="bossFill"></div></div>
     </div>
+
+    <div class="mini-btns">
+      <button class="round-btn" id="btnTorch" type="button" title="Torch">🔥</button>
+      <button class="round-btn" id="btnPause" type="button" title="Pause">Ⅱ</button>
+    </div>
+
+    <div class="lore-toast" id="loreToast">
+      <strong id="loreTitle">FORT MAIN GATE</strong>
+      <span id="loreText"></span>
+    </div>
+
     <div class="hud-bottom">
       <div class="stick" id="stick"><div class="nub" id="nub"></div></div>
       <div class="pad">
         <div class="pad-row">
-          <button class="pad-sm" id="btnCam" type="button">📷<span>CAM</span></button>
-          <button class="pad-sm" id="btnMount" type="button">🐎<span>MOUNT</span></button>
+          <button class="pad-sm" id="btnCam" type="button"><span>📷</span>CAM</button>
+          <button class="pad-sm" id="btnJump" type="button"><span>⬆</span>JUMP</button>
+          <button class="pad-sm" id="btnMount" type="button"><span>🐎</span>HORSE</button>
         </div>
         <div class="pad-row">
-          <button class="pad-sm" id="btnBlock" type="button">🛡<span>BLOCK</span></button>
-          <button class="pad-atk" id="btnAtk" type="button">⚔️<span>STRIKE</span></button>
+          <button class="pad-sm" id="btnBlock" type="button"><span>🛡</span>BLOCK</button>
+          <button class="pad-atk" id="btnAtk" type="button"><span>⚔️</span>STRIKE</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- 5. MODALS -->
   <div class="modal" id="pauseModal">
     <div class="modal-card">
-      <h2 style="margin:0 0 8px;color:var(--gold)">PAUSED</h2>
+      <h2 class="font-display">PAUSED</h2>
       <div style="display:flex;flex-direction:column;gap:8px">
         <button class="btn-gold" id="btnResume" type="button">RESUME</button>
         <button class="btn-outline" id="btnMenu" type="button">CAMPAIGN MENU</button>
@@ -204,10 +256,10 @@
   <div class="modal" id="resultModal">
     <div class="modal-card">
       <div id="resIcon" style="font-size:32px">🚩</div>
-      <h2 id="resTitle" style="margin:6px 0;color:var(--gold)">VICTORY</h2>
-      <p id="resDesc" style="font-size:12px;color:#cfc6b8"></p>
+      <h2 class="font-display" id="resTitle">VICTORY</h2>
+      <p id="resDesc"></p>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <button class="btn-gold" id="btnRetry" type="button">RETRY</button>
+        <button class="btn-gold" id="btnRetry" type="button">NEXT</button>
         <button class="btn-outline" id="btnResMenu" type="button">CAMPAIGN MENU</button>
       </div>
     </div>
@@ -216,90 +268,15 @@
   <script>
     (function () {
       const HEROES = [
-        { id: 'shivaji', name: 'Shivaji Raje', role: 'FOUNDER OF SWARAJYA', hp: 120, pwr: 88, spd: 86, icon: '👑', desc: 'Balanced blade, unbreakable will.' },
-        { id: 'sambhaji', name: 'Sambhaji Raje', role: "THE LION'S CUB", hp: 135, pwr: 96, spd: 80, icon: '🦁', desc: 'Fearless warrior-prince with devastating strike.' },
-        { id: 'hambirrao', name: 'Hambirrao Mohite', role: 'SARSENAPATI', hp: 130, pwr: 92, spd: 78, icon: '⚔️', desc: 'Leads the Maratha cavalry charge.' },
-        { id: 'jijabai', name: 'Rajmata Jijabai', role: 'THE IRON MOTHER', hp: 110, pwr: 80, spd: 88, icon: '🚩', desc: 'Swift and resolute guiding flame.' },
-        { id: 'mavla', name: 'Mavla', role: 'SON OF THE HILLS', hp: 115, pwr: 82, spd: 94, icon: '⛰️', desc: 'Agile Sahyadri warrior.' }
+        { id: 'shivaji', name: 'Shivaji Raje', role: 'FOUNDER OF SWARAJYA', hp: 120, pwr: 88, spd: 86, icon: '👑', armor: 0x3b2c20, cloak: 0xe66a1d, pheta: 0xf06514, desc: 'Founder of Hindavi Swarajya. Balanced blade, unbreakable will.' },
+        { id: 'sambhaji', name: 'Sambhaji Raje', role: "THE LION'S CUB", hp: 135, pwr: 96, spd: 80, icon: '🦁', armor: 0x45261e, cloak: 0xd93829, pheta: 0xe65c1e, desc: 'Fearless warrior-prince with devastating strike power.' },
+        { id: 'hambirrao', name: 'Hambirrao Mohite', role: 'SARSENAPATI', hp: 130, pwr: 92, spd: 78, icon: '⚔️', armor: 0x343840, cloak: 0xc87424, pheta: 0xd96b1f, desc: 'Commander-in-Chief who leads the Maratha cavalry charge.' },
+        { id: 'jijabai', name: 'Rajmata Jijabai', role: 'THE IRON MOTHER', hp: 110, pwr: 80, spd: 88, icon: '🚩', armor: 0x6b2824, cloak: 0xf0a830, pheta: 0x8f221b, desc: 'The guiding flame behind Swarajya. Swift and resolute.' },
+        { id: 'mavla', name: 'Mavla', role: 'SON OF THE HILLS', hp: 115, pwr: 82, spd: 94, icon: '⛰️', armor: 0x42382b, cloak: 0xd96b1f, pheta: 0xe07822, desc: 'Agile Sahyadri warrior built for guerrilla fort combat.' }
       ];
       const CHAPTERS = [
-        { num: 'I', name: 'Shivneri', sub: '1630–1645', desc: 'Break the Adilshahi patrol at Shivneri.', speaker: 'RAJMATA JIJABAI', quote: 'Count our swords, my son.', sky: 0x262015, ground: 0x3b4428, enemy: 'adilsahi_soldier', count: 5, boss: { id: 'rustam_zaman', name: 'HAVALDAR', hp: 10 }, horse: false, zone: 'FORT MAIN GATE' },
-        { num: 'II', name: 'Pratapgad', sub: '1659', desc: 'Hold the line at Pratapgad.', speaker: 'SHIVAJI RAJE', quote: 'Every fortress remembers its oath.', sky: 0x2d1e16, ground: 0x423526, enemy: 'adilsahi_soldier', count: 6, boss: { id: 'afzal_khan', name: 'AFZAL KHAN', hp: 14 }, horse: false, zone: 'PRATAPGAD RIDGE' },
-        { num: 'III', name: 'Pavankhind', sub: '1660', desc: 'Break the encirclement at Pavankhind.', speaker: 'HAMBIRRAO', quote: 'Mount the horses!', sky: 0x1a222b, ground: 0x32392d, enemy: 'mughal_archer', count: 6, boss: { id: 'kartalab_khan', name: 'KARTALAB KHAN', hp: 14 }, horse: true, zone: 'MOUNTAIN PASS' },
-        { num: 'IV', name: 'Lal Mahal', sub: '1663', desc: 'Strike swift in the courtyard.', speaker: 'MAVLA', quote: 'Under cover of night.', sky: 0x1f1414, ground: 0x3a2b23, enemy: 'mughal_infantry', count: 6, boss: { id: 'shaista_khan', name: 'SHAISTA KHAN', hp: 16 }, horse: false, zone: 'COURTYARD CAMP' },
-        { num: 'V', name: 'Raigad', sub: '1680', desc: 'Defend the throne of Raigad.', speaker: 'SHIVAJI MAHARAJ', quote: 'Har Har Mahadev!', sky: 0x2e2114, ground: 0x473a25, enemy: 'mughal_cavalryman', count: 7, boss: { id: 'aurangzeb', name: 'AURANGZEB', hp: 18 }, horse: true, zone: 'RAIGAD BASTION' }
-      ];
-      const $ = (id) => document.getElementById(id);
-
-      const api = {
-        heroIdx: 0, chIdx: 0, camMode: 0, state: 'menu',
-        mounted: false, blocking: false, hp: 120, maxHp: 120,
-        joy: { x: 0, y: 0 }, enemies: [],
-        onHeroChange: null, onChapterStart: null, onStrike: null, onMount: null, onBlock: null
-      };
-
-      const heroGrid = $('heroGrid');
-      HEROES.forEach((h, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'hero-card' + (i === 0 ? ' sel' : '');
-        b.innerHTML = `<div class="avatar">${h.icon}</div><h3>${h.name}</h3><div class="role">${h.role}</div>
-          <div class="stat-row"><span>HP</span><div class="stat-bar"><div class="stat-fill fill-hp" style="width:${Math.min(100,h.hp/1.4)}%"></div></div></div>
-          <div class="stat-row"><span>PWR</span><div class="stat-bar"><div class="stat-fill fill-pwr" style="width:${h.pwr}%"></div></div></div>
-          <div class="stat-row"><span>SPD</span><div class="stat-bar"><div class="stat-fill fill-spd" style="width:${h.spd}%"></div></div></div>`;
-        b.onclick = () => {
-          api.heroIdx = i;
-          [...heroGrid.children].forEach((c, idx) => c.classList.toggle('sel', idx === i));
-          $('heroDesc').textContent = h.desc;
-          if (api.onHeroChange) api.onHeroChange(h.id);
-        };
-        heroGrid.appendChild(b);
-      });
-      $('heroDesc').textContent = HEROES[0].desc;
-
-      const chList = $('chList');
-      CHAPTERS.forEach((c, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'ch-card' + (i === 0 ? ' sel' : '');
-        b.innerHTML = `<div class="roman">${c.num}</div><div><h3>${c.name}</h3><small>${c.sub}</small></div>`;
-        b.onclick = () => {
-          api.chIdx = i;
-          [...chList.children].forEach((el, idx) => el.classList.toggle('sel', idx === i));
-          $('chDesc').textContent = c.desc;
-        };
-        chList.appendChild(b);
-      });
-      $('chDesc').textContent = CHAPTERS[0].desc;
-
-      const toCampaign = () => { $('heroScreen').classList.add('hidden'); $('campaignScreen').classList.remove('hidden'); };
-      $('btnSkipHero').onclick = toCampaign;
-      $('btnToCampaign').onclick = toCampaign;
-      $('btnBackHero').onclick = () => { $('campaignScreen').classList.add('hidden'); $('heroScreen').classList.remove('hidden'); };
-
-      const finishIntro = () => { $('introScreen').classList.remove('on'); $('hud').classList.add('on'); api.state = 'play'; };
-      const startChapter = (idx) => {
-        api.chIdx = idx;
-        const ch = CHAPTERS[idx], h = HEROES[api.heroIdx];
-        api.maxHp = h.hp; api.hp = h.hp; api.mounted = ch.horse;
-        $('hudRoman').textContent = ch.num; $('hudTitle').textContent = ch.name.toUpperCase(); $('hudZone').textContent = ch.zone;
-        $('introTitle').textContent = ch.name.toUpperCase(); $('introSub').textContent = ch.sub;
-        $('introSpeaker').textContent = ch.speaker; $('introQuote').textContent = ch.quote;
-        $('loadFill').style.width = '0%'; $('introScreen').classList.add('on'); api.state = 'intro';
-        if (api.onChapterStart) api.onChapterStart(idx);
-        let p = 0;
-        const t = setInterval(() => {
-          p = Math.min(100, p + 25); $('loadFill').style.width = p + '%'; $('loadPct').textContent = p + '%';
-          if (p >= 100) { clearInterval(t); setTimeout(() => { if (api.state === 'intro') finishIntro(); }, 250); }
-        }, 100);
-      };
-      $('btnEnterField').onclick = () => { $('campaignScreen').classList.add('hidden'); startChapter(api.chIdx); };
-      $('btnSkipIntro').onclick = finishIntro;
-
-      $('btnCam').onclick = () => { api.camMode = (api.camMode + 1) % 3; };
-      $('btnMount').onclick = () => { api.mounted = !api.mounted; if (api.onMount) api.onMount(api.mounted); };
-      $('btnBlock').onpointerdown = () => { api.blocking = true; if (api.onBlock) api.onBlock(true); };
-      $('btnBlock').onpointerup = $('btnBlock').onpointercancel = () => { api.blocking = false; if (api.onBlock) api.onBlock(false); };
-      $('btnAtk').onclick = () => { if (api.state === 'play' && api.onStrike) api.onStrike(); };
-      $('btnPause').onclick = () => { if (api.state === 'play') { api.state = 'pause'; $('pauseModal').classList.add('on'); } };
-      $('btnResume').onclick
+        { num: 'I', name: 'Shivneri', sub: '1630–1645', desc: 'On these basalt walls at night, break the Adilshahi patrol.', speaker: 'RAJMATA JIJABAI', quote: 'The Adilshahi patrol has come to Shivneri. Count our swords, my son.', sky: 0x0b101a, fog: 0x101724, ground: 0x1f2b1b, enemy: 'adilsahi_soldier', count: 5, boss: { id: 'rustam_zaman', name: 'HAVALDAR OF SHIVNERI', hp: 10 }, horse: false, zone: 'FORT MAIN GATE' },
+        { num: 'II', name: 'Pratapgad', sub: '1659', desc: 'Deep in the Sahyadri mist, hold the ridge against Afzal Khan.', speaker: 'SHIVAJI RAJE', quote: 'Every fortress remembers its oath. Hold the line at Pratapgad.', sky: 0x141118, fog: 0x1b151e, ground: 0x26241a, enemy: 'adilsahi_soldier', count: 6, boss: { id: 'afzal_khan', name: 'AFZAL KHAN', hp: 14 }, horse: false, zone: 'PRATAPGAD RIDGE' },
+        { num: 'III', name: 'Pavankhind', sub: '1660', desc: 'Mount up and break the encirclement through the dark pass.', speaker: 'HAMBIRRAO MOHITE', quote: 'Mount the horses. We break the encirclement at Pavankhind!', sky: 0x0a131c, fog: 0x111d2b, ground: 0x1e281d, enemy: 'mughal_archer', count: 6, boss: { id: 'kartalab_khan', name: 'KARTALAB KHAN', hp: 14 }, horse: true, zone: 'MOUNTAIN PASS' },
+        { num: 'IV', name: 'Lal Mahal', sub: '1663', desc: 'Under cover of night, strike swift inside the courtyard camp.', speaker: 'MAVLA SCOUT', quote: 'Enter the courtyard and strike swift.', sky: 0x140d0f, fog: 0x1d1316, ground: 0x261d17, enemy: 'mughal_infantry', count: 6, boss: { id: 'shaista_khan', name: 'SHAISTA KHAN', hp: 16 }, horse: false, zone: 'COURTYARD CAMP' },
+        { num: 'V', name: 'Raigad', sub: '1680', desc: 'Raise the Bhagwa above the highest bastion of Swarajya.', speaker: 'CHHATRAPATI SHIVAJI', quote: 'Har Har Mahadev! Defend the throne of Raigad.', sky: 0x1a140d, fog: 0x261c12, ground: 0x2d281b, enemy: 'mughal_cava
