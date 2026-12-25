@@ -1,0 +1,278 @@
+{
+  "game": "SWARAJYA 3D – Raja Shivchhatrapati",
+  "version": "Campaign Design v1.0",
+  "language": [
+    "Marathi",
+    "Hindi",
+    "English"
+  ],
+  "format": "Third-person open-world historical action-adventure",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "शिवनेरी – स्वराज्याची पहाट",
+      "period": "1630–1640s",
+      "location": "Shivneri Fort, Junnar",
+      "gameplay": "Exploration, tutorial, stealth observation",
+      "objectives": [
+        "शिवनेरीचा किल्ला आणि परिसर ओळखणे",
+        "जिजाऊंच्या निवासस्थानी पोहोचणे",
+        "प्रशिक्षणासाठी तलवार, घोडेस्वारी आणि हालचाल शिकणे"
+      ],
+      "unlock": "Maval foothills hub",
+      "historical_note": "जन्म व बालपणाचा संदर्भ; बालपणीच्या घटनांचे नाट्यीकरण करताना पुराव्याची पातळी स्पष्ट दाखवावी."
+    },
+    {
+      "id": "02",
+      "title": "पुणे जहागीर – संस्कार आणि संघटन",
+      "period": "1636–1645",
+      "location": "Pune, Lal Mahal and Maval villages",
+      "gameplay": "Dialogue, scouting, village side quests",
+      "objectives": [
+        "मावळातील गावांशी संपर्क",
+        "स्थानिक मार्ग आणि घाटवाटा शिकणे",
+        "विश्वासू साथीदारांची पहिली तुकडी तयार करणे"
+      ],
+      "unlock": "Maval scout network",
+      "historical_note": "शाहाजी, जिजाऊ आणि पुणे जहागिरीचा व्यापक संदर्भ."
+    },
+    {
+      "id": "03",
+      "title": "तोरणा – पहिली मोठी झेप",
+      "period": "1646 onward",
+      "location": "Torna Fort",
+      "gameplay": "Fort infiltration, climbing, gate capture",
+      "objectives": [
+        "किल्ल्याच्या वाटा शोधणे",
+        "पहारेकऱ्यांची गस्त चुकवणे",
+        "मुख्य दरवाजा ताब्यात घेणे"
+      ],
+      "unlock": "Torna safehouse and fort fast-travel"
+    },
+    {
+      "id": "04",
+      "title": "राजगड – राजधानीची उभारणी",
+      "period": "1647 onward",
+      "location": "Rajgad Fort",
+      "gameplay": "Base building, resource logistics, defense",
+      "objectives": [
+        "बालेकिल्ला व माची पाहणी",
+        "अन्न-पाणी साठवण व्यवस्था",
+        "किल्ल्याची पहिली संरक्षण योजना"
+      ],
+      "unlock": "Rajgad command hub"
+    },
+    {
+      "id": "05",
+      "title": "जावळी – सह्याद्रीतील राजकारण",
+      "period": "1656",
+      "location": "Javळी valley and Mahabaleshwar region",
+      "gameplay": "Diplomacy, reconnaissance, forest traversal",
+      "objectives": [
+        "खोऱ्यातील मार्गांचा नकाशा तयार करणे",
+        "स्थानिक राजकीय परिस्थिती समजून घेणे",
+        "मोहिमेचा सुरक्षित मार्ग निवडणे"
+      ],
+      "unlock": "Pratapgad region"
+    },
+    {
+      "id": "06",
+      "title": "प्रतापगड – अफजलखान प्रकरण",
+      "period": "1659",
+      "location": "Pratapgad Fort and foothills",
+      "gameplay": "Dialogue choices, tension sequence, battlefield command",
+      "objectives": [
+        "प्रतापगडाची संरक्षण तयारी",
+        "दूतांशी वाटाघाटींचे निर्णय",
+        "घटनेनंतर सैन्याला विजयाकडे नेणे"
+      ],
+      "unlock": "Konkan campaign board",
+      "sensitivity": "नाट्यमय दृश्यात ऐतिहासिक नोंदी व लोकपरंपरा यांत फरक दाखवावा; संवाद कल्पित असल्यास तसे लेबल."
+    },
+    {
+      "id": "07",
+      "title": "पन्हाळगड – वेढ्यातून सुटका",
+      "period": "1660",
+      "location": "Panhala Fort to Vishalgad route",
+      "gameplay": "Siege survival, resource management, night escape",
+      "objectives": [
+        "वेढ्यात अन्न-पाणी व्यवस्थापन",
+        "गुप्त बाहेर पडण्याचा मार्ग शोधणे",
+        "विशाळगडाकडे धोकादायक प्रवास"
+      ],
+      "unlock": "Vishalgad route"
+    },
+    {
+      "id": "08",
+      "title": "पावनखिंड – बाजीप्रभूंचा पराक्रम",
+      "period": "1660",
+      "location": "Ghod Khind / Pavan Khind region",
+      "gameplay": "Rearguard defense, timed survival, squad commands",
+      "objectives": [
+        "माघारी जाणाऱ्या तुकडीचे संरक्षण",
+        "खिंडीतील बचावस्थिती मजबूत करणे",
+        "मुख्य सैन्याला सुरक्षित पोहोचण्यासाठी वेळ मिळवून देणे"
+      ],
+      "unlock": "Maval veteran squad",
+      "note": "ऐतिहासिक तपशील आणि स्मृतीपरंपरेतील तपशील स्वतंत्रपणे नोंदवावेत."
+    },
+    {
+      "id": "09",
+      "title": "कोकण आणि किनारी किल्ले",
+      "period": "1660s",
+      "location": "Konkan coast",
+      "gameplay": "Coastal exploration, supply routes, naval introduction",
+      "objectives": [
+        "किनारी मार्गांचा शोध",
+        "बंदर आणि पुरवठा व्यवस्थापन",
+        "समुद्री धोक्यांचे निरीक्षण"
+      ],
+      "unlock": "Coastal map and ship"
+    },
+    {
+      "id": "10",
+      "title": "लाल महाल – शाइस्तेखान मोहीम",
+      "period": "1663",
+      "location": "Pune, Lal Mahal",
+      "gameplay": "Night infiltration, disguise, escape route",
+      "objectives": [
+        "शहरातील प्रवेशमार्ग शोधणे",
+        "गुप्त पथकासह लक्ष्यस्थळी पोहोचणे",
+        "इशारा होण्यापूर्वी सुरक्षित माघार"
+      ],
+      "unlock": "Disguise and night-operation skills"
+    },
+    {
+      "id": "11",
+      "title": "सुरत मोहीम",
+      "period": "1664",
+      "location": "Surat",
+      "gameplay": "Strategic raid simulation, target selection, civilian-safety rules",
+      "objectives": [
+        "व्यापारी शहराचा नकाशा तयार करणे",
+        "लष्करी/राजकीय लक्ष्ये ओळखणे",
+        "नागरिक व धार्मिक स्थळांना हानी न पोहोचवता मोहीम पूर्ण करणे"
+      ],
+      "unlock": "Expanded trade and intelligence network"
+    },
+    {
+      "id": "12",
+      "title": "पुरंदरचा तह",
+      "period": "1665",
+      "location": "Purandar Fort and Mughal camp",
+      "gameplay": "Siege pressure, diplomacy, strategic choices",
+      "objectives": [
+        "किल्ल्याच्या संरक्षणस्थितीचे मूल्यांकन",
+        "तहाच्या अटी समजून निर्णय घेणे",
+        "पुढील राजनैतिक मोहिमेची तयारी"
+      ],
+      "unlock": "Agra journey"
+    },
+    {
+      "id": "13",
+      "title": "आग्रा – दरबार आणि सुटका",
+      "period": "1666",
+      "location": "Agra Fort and city",
+      "gameplay": "Court roleplay, observation, escape puzzle",
+      "objectives": [
+        "दरबारातील राजकीय संकेत ओळखणे",
+        "नजरकैदेतून बाहेर पडण्याची योजना",
+        "सुरक्षितपणे स्वराज्यात परतणे"
+      ],
+      "unlock": "Return-to-Swarajya campaign"
+    },
+    {
+      "id": "14",
+      "title": "स्वराज्याची पुनर्बांधणी",
+      "period": "1667–1669",
+      "location": "Rajgad, forts across Maharashtra",
+      "gameplay": "Fort recapture strategy, logistics, squad management",
+      "objectives": [
+        "गमावलेल्या किल्ल्यांची प्राधान्य यादी",
+        "पुरवठा व संदेशव्यवस्था सुधारणे",
+        "नवीन मोहिमांसाठी सैन्य तयार करणे"
+      ],
+      "unlock": "Multi-fort campaign map"
+    },
+    {
+      "id": "15",
+      "title": "सिंहगड – कोंढाण्याची मोहीम",
+      "period": "1670",
+      "location": "Kondhana / Sinhagad",
+      "gameplay": "Cliff route, night climbing, coordinated assault",
+      "objectives": [
+        "कड्यावरील चढाईचा मार्ग शोधणे",
+        "तुकडींचे समन्वयित नेतृत्व",
+        "किल्ल्याचा ताबा मिळवणे"
+      ],
+      "unlock": "Sinhagad and Tanaji legacy chapter"
+    },
+    {
+      "id": "16",
+      "title": "रायगड – राज्याभिषेक",
+      "period": "1674",
+      "location": "Raigad Fort",
+      "gameplay": "Open-world preparation, ceremony sequence, administration hub",
+      "objectives": [
+        "राजधानीची तयारी",
+        "दरबार व पाहुण्यांचे स्वागत",
+        "राज्याभिषेक सोहळ्यात सहभागी होणे"
+      ],
+      "unlock": "Chhatrapati-era campaign and court hub",
+      "historical_note": "राज्याभिषेकाच्या तारखा/विधींसाठी स्वतंत्र ऐतिहासिक नोंदी दाखवाव्यात; 1674 मधील दोन विधींचा संदर्भ तपासावा."
+    },
+    {
+      "id": "17",
+      "title": "आरमार आणि समुद्री स्वराज्य",
+      "period": "1670s",
+      "location": "Sindhudurg, Vijaydurg and Konkan coast",
+      "gameplay": "Ship handling, coastal defense, naval skirmish",
+      "objectives": [
+        "जहाज चालवण्याचे प्रशिक्षण",
+        "समुद्री किल्ल्यांचे संरक्षण",
+        "किनारी गस्त व पुरवठा मार्ग"
+      ],
+      "unlock": "Naval free-roam"
+    },
+    {
+      "id": "18",
+      "title": "दक्षिण दिग्विजय",
+      "period": "1676–1678",
+      "location": "Golconda, Gingee, Vellore and Karnataka routes",
+      "gameplay": "Long expedition, diplomacy, cavalry logistics, fort sieges",
+      "objectives": [
+        "दक्षिणेकडील प्रवासाची तयारी",
+        "राजनैतिक करार आणि सहकार्य",
+        "दूरच्या किल्ल्यांवरील मोहिमा"
+      ],
+      "unlock": "Southern India map"
+    },
+    {
+      "id": "19",
+      "title": "स्वराज्य प्रशासन आणि उत्तरार्ध",
+      "period": "1678–1680",
+      "location": "Raigad and regional forts",
+      "gameplay": "Council decisions, justice cases, revenue and succession tensions",
+      "objectives": [
+        "अष्टप्रधान मंडळाच्या कामकाजाची ओळख",
+        "न्याय व महसूलविषयक प्रकरणे सोडवणे",
+        "राज्याच्या सुरक्षिततेसाठी निर्णय"
+      ],
+      "unlock": "Legacy free-roam"
+    },
+    {
+      "id": "20",
+      "title": "शेवटचा अध्याय – शिवरायांचा वारसा",
+      "period": "1680 and legacy",
+      "location": "Raigad Fort",
+      "gameplay": "Final story chapter, remembrance, historical epilogue",
+      "objectives": [
+        "महाराजांच्या अखेरच्या काळातील घटनांचा संदर्भ समजून घेणे",
+        "स्वराज्याच्या संस्थांची माहिती पाहणे",
+        "पुढील इतिहासासाठी epilogue उघडणे"
+      ],
+      "unlock": "Complete campaign / New Game Plus",
+      "historical_note": "मृत्यूची तारीख व घटनाक्रम अधिकृत/शैक्षणिक संदर्भांशी पडताळूनच अंतिम करावा."
+    }
+  ]
+}
