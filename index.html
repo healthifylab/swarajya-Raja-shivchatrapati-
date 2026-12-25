@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation;pointer-events:auto
 </style>
 </head>
 <body>
-<canvas id="game"></canvas><div id="errBox"></div><div id="tag">SWARAJYA · V6 FORT & GUERRILLA BUILD</div>
+<canvas id="game"></canvas><div id="errBox"></div><div id="tag">SWARAJYA · V6.2 LOADING & FALLBACK FIX</div>
 
 <section id="heroScreen" class="screen">
  <div class="top"><div class="gold">SWARAJYA</div><div>5 CHAPTERS</div></div>
@@ -108,7 +108,6 @@ button{font:inherit;cursor:pointer;touch-action:manipulation;pointer-events:auto
       const i=window.__swChapter||0, c=chapters[i];
       $('hudTitle').textContent=c[0]+'. '+c[1].toUpperCase();
       $('campScreen').classList.add('hidden'); $('hud').classList.add('on');
-      const note=$('errBox'); if(note){note.style.display='block';note.textContent='Menu is active. If 3D is unavailable, reload with a stable internet connection.'}
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
@@ -212,4 +211,4 @@ const tank=new THREE.Mesh(new THREE.CylinderGeometry(3.1,3.1,.8,12),stone2);tank
 const flag=new THREE.Group();let pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,8,8),new THREE.MeshStandardMaterial({color:0x49321b}));pole.position.y=4;flag.add(pole);let cloth=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.8),new THREE.MeshStandardMaterial({color:0xe87513,side:THREE.DoubleSide}));cloth.position.set(1.6,6.5,0);flag.add(cloth);flag.position.set(0,0,-21);scene.add(flag);
 player=new THREE.Group();player.position.set(0,0,10);scene.add(player);heroHolder=new THREE.Group();player.add(heroHolder);horseHolder=new THREE.Group();horseHolder.visible=false;player.add(horseHolder);
 api.setHero=h=>{heroHolder.clear();const model=fallback(h.id==='mavla'?0x6b4930:0x70452d,0xe58a20);heroHolder.add(model);};api.setHero(HEROES[heroIdx]);
-horseHolder.add((()=>{const h=new THREE.Group(),coat=new THREE.MeshStandardMaterial({color:0x684126,roughness:.9}),dark=new THREE.MeshStandardMaterial({color:0x241812}),mane=new THREE.MeshStandardMaterial({color:0x17120f}),leather=new THREE.MeshStandardMaterial({color:0x8c5425});function ell(rx,ry,rz,m,x,y,z){const o=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),m);o.scale.set(rx,ry,rz);o.position.set(x,y,z);h.add(o);return o}ell(.83,.48,.39,coat,0,1.15,0);ell(.42,.58,.32,coat,.48,1.55,0).rotation.z=-.35;ell(.28,.34,.26,coat,.76,1.92,0);ell(.23,.16,.21,dark,.88,1.75,0);for(const z of [-.16,.16]){ell(.07,.18,.07,coat,.68,2.2,z);ell(.045,.12,.045,mane,.68,2.22,z)}ell(.12,.5,.22,mane,.42,1.75,0).rotation.z=-.25;ell(.1,.45,.12,mane,-.83,1.48,0).rotation.z=-.5;for(const x of [-.48,.48])for(const z of [-.22,.22]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.085,.11,.76,8),coat);le
+horseHolder.add((()=>{const h=new THREE.Group(),coat=new THREE.MeshStandardMaterial({color:0x684126,roughness:.9}),dark=new THREE.MeshStandardMaterial({color:0x241812}),mane=new THREE.MeshStandardMaterial({color:0x17120f}),leather=new THREE.MeshStandardMaterial({color:0x8c5425});function ell(rx,ry,rz,m,x,y,z){const o=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),m);o.scale.set(rx,ry,rz);o.position.set(x,y,z);h.add(o);return o}ell(.83,.48,.39,coat,0,1.15,0);ell(.42,.58,.32,coat,.48,1.55,0).rotation.z=-.35;ell(.28,.34,.26,coat,.76,1.92,0);ell(.23,.16,.21,dark,.88,1.75,0);for(const z of [-.16,.16]){ell(.07,.18,.07,coat,.68,2.2,z);ell(.045,.12,.045,mane,.68,2.22,z)}ell(.12,.5,.22,mane,.42,1.75,0).rotation.z=-.25;ell(.1,.45,.12,mane,-.83,1.48,0).rotation.z=-.5;for(const x of [-.48,.48])for(const z of [-.22,.22]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.085,.11,.76,8),coat);leg.position.set(x,.48,z);h.add(leg);const hoof=new THREE.Mesh(new THREE.CylinderGeometry(.11,.12,.16,8),dark);hoof.position.set(x,.08,z);h.add(hoof)}const saddle=new
