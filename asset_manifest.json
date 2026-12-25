@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "units": "meters",
+  "coordinate_system": "glTF Y-up; Blender scene Z-up",
+  "asset_count": 44,
+  "assets": [
+    {
+      "id": "shivaji",
+      "category": "characters",
+      "path": "models/characters/shivaji.glb",
+      "target_height_m": 1.78,
+      "priority": "P0",
+      "needs_rig": true,
+      "prompt": "Maratha king Shivaji Maharaj, historically grounded 17th-century Deccan royal battle attire, saffron turban with traditional ornament, cotton angarkha, waist sash, chainmail accents, talwar and dhal, full body, neutral A-pose, realistic PBR game character, no text, no base"
+    },
+    {
+      "id": "sambhaji",
+      "category": "characters",
+      "path": "models/characters/sambhaji.glb",
+      "target_height_m": 1.78,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Sambhaji Maharaj, 17th-century Maratha prince and warrior, historically grounded Deccan attire, turban, angarkha, waist sash, sword, full body neutral A-pose, realistic PBR game character"
+    },
+    {
+      "id": "hambirrao",
+      "category": "characters",
+      "path": "models/characters/hambirrao.glb",
+      "target_height_m": 1.82,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Hambirrao Mohite, Maratha commander, 17th-century Deccan military clothing, turban, armour accents, sword, full body neutral A-pose, realistic PBR game character"
+    },
+    {
+      "id": "jijabai",
+      "category": "characters",
+      "path": "models/characters/jijabai.glb",
+      "target_height_m": 1.65,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Rajmata Jijabai, 17th-century Deccan royal woman, historically grounded nauvari sari and traditional ornaments, dignified standing pose, full body, realistic PBR game character"
+    },
+    {
+      "id": "mavla",
+      "category": "characters",
+      "path": "models/characters/mavla.glb",
+      "target_height_m": 1.72,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Maratha Mavla foot soldier, 17th-century Sahyadri field gear, simple turban, cotton tunic, dhoti, leather belt, sword and shield, full body neutral A-pose"
+    },
+    {
+      "id": "maratha_bargir_cavalryman",
+      "category": "characters",
+      "path": "models/characters/maratha_bargir_cavalryman.glb",
+      "target_height_m": 1.75,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Maratha bargir cavalryman, 17th-century Deccan light cavalry clothing, turban, riding boots, spear and shield, full body neutral A-pose"
+    },
+    {
+      "id": "maratha_spearman",
+      "category": "characters",
+      "path": "models/characters/maratha_spearman.glb",
+      "target_height_m": 1.75,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Maratha infantry spearman, 17th-century Deccan clothing, turban, cotton tunic, dhoti, long bhala spear, full body neutral A-pose"
+    },
+    {
+      "id": "afzal_khan",
+      "category": "characters",
+      "path": "models/characters/afzal_khan.glb",
+      "target_height_m": 2.05,
+      "priority": "P1",
+      "needs_rig": true,
+      "prompt": "Afzal Khan, Deccan sultanate general, imposing 17th-century Bijapur court-military attire, layered robe, turban, armour details, full body neutral A-pose"
+    },
+    {
+      "id": "aurangzeb",
+      "category": "characters",
+      "path": "models/characters/aurangzeb.glb",
+      "target_height_m": 1.78,
+      "priority": "P1",
+      "needs_rig": true,
+      "prompt": "Aurangzeb, Mughal emperor in 17th-century imperial court attire, turban, robe, sash, historically grounded, full body neutral A-pose"
+    },
+    {
+      "id": "shaista_khan",
+      "category": "characters",
+      "path": "models/characters/shaista_khan.glb",
+      "target_height_m": 1.78,
+      "priority": "P1",
+      "needs_rig": true,
+      "prompt": "Shaista Khan, Mughal noble commander, 17th-century Mughal military-court clothing, turban, robe, armour accents, full body neutral A-pose"
+    },
+    {
+      "id": "kartalab_khan",
+      "category": "characters",
+      "path": "models/characters/kartalab_khan.glb",
+      "target_height_m": 1.78,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Kartalab Khan, Mughal commander, 17th-century Deccan campaign attire, turban, robe, armour accents, full body neutral A-pose"
+    },
+    {
+      "id": "rustam_zaman",
+      "category": "characters",
+      "path": "models/characters/rustam_zaman.glb",
+      "target_height_m": 1.82,
+      "priority": "P1",
+      "needs_rig": true,
+      "prompt": "Rustam Zaman, Bijapur general, 17th-century Deccan military clothing and armour, turban, sword, full body neutral A-pose"
+    },
+    {
+      "id": "jaswant_singh",
+      "category": "characters",
+      "path": "models/characters/jaswant_singh.glb",
+      "target_height_m": 1.82,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Jaswant Singh, Rajput commander serving in Mughal era, 17th-century Rajput-Mughal military attire, turban, armour, sword, full body neutral A-pose"
+    },
+    {
+      "id": "mughal_infantry",
+      "category": "characters",
+      "path": "models/characters/mughal_infantry.glb",
+      "target_height_m": 1.72,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Mughal infantry soldier, 17th-century north Indian military clothing, quilted coat, turban, sword and shield, full body neutral A-pose"
+    },
+    {
+      "id": "mughal_archer",
+      "category": "characters",
+      "path": "models/characters/mughal_archer.glb",
+      "target_height_m": 1.72,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Mughal archer, 17th-century military clothing, turban, quiver and bow, full body neutral A-pose"
+    },
+    {
+      "id": "mughal_cavalryman",
+      "category": "characters",
+      "path": "models/characters/mughal_cavalryman.glb",
+      "target_height_m": 1.78,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Mughal cavalryman, 17th-century military clothing, turban, curved sword, riding equipment, full body neutral A-pose"
+    },
+    {
+      "id": "adilsahi_soldier",
+      "category": "characters",
+      "path": "models/characters/adilsahi_soldier.glb",
+      "target_height_m": 1.72,
+      "priority": "P0",
+      "needs_rig": true,
+      "prompt": "Adilshahi soldier of Bijapur, 17th-century Deccan armour and clothing, turban, sword and shield, full body neutral A-pose"
+    },
+    {
+      "id": "siddi_soldier",
+      "category": "characters",
+      "path": "models/characters/siddi_soldier.glb",
+      "target_height_m": 1.72,
+      "priority": "P2",
+      "needs_rig": true,
+      "prompt": "Siddi soldier in 17th-century Deccan coastal military attire, historically grounded clothing, spear and shield, full body neutral A-pose"
+    },
+    {
+      "id": "fort_main_gate",
+      "category": "environment",
+      "path": "models/environment/fort_main_gate.glb",
+      "target_height_m": 5.0,
+      "priority": "P0",
+      "needs_rig": false,
+      "prompt": "Massive 17th-century Sahyadri hill-fort main gate, dark Deccan basalt masonry, timber doors with iron studs, defensive architecture, game-ready modular environment asset"
+    },
+    {
+      "id": "fort_wall_segment",
+      "category": "environment",
+      "path": "models/environment/fort_wall_segment.glb",
+      "target_height_m": 4.0,
+      "priority": "P1",
+      "needs_rig": false,
+      "prompt": "Modular Maratha hill-fort basalt stone curtain wall segment with battlements, 17th-century Deccan architecture, game-ready environment asset"
+    },
+    {
+      "id": "fort_bastion",
+      "category": "environment",
+      "path": "models/environment/fort_bastion.glb",
+      "target_height_m": 6.0,
+      "priority": "P1",
+      "needs_rig": false,
+      "prompt": "Round basalt bastion of a Sahyadri hill fort with crenellations, 17th-century Deccan defensive architecture"
+    },
+    {
+      "id": "mahadev_temple",
+      "category": "environment",
+      "path": "models/environment/mahadev_temple.glb",
+      "target_height_m": 5.0,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Small stone Mahadev temple of the Deccan, 17th-century style, carved stone details, game-ready environment asset"
+    },
+    {
+      "id": "mughal_camp_tent",
+      "category": "environment",
+      "path": "models/environment/mughal_camp_tent.glb",
+      "target_height_m": 3.0,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "17th-century Mughal military campaign tent, canvas, poles, ropes, historically grounded, game-ready environment asset"
+    },
+    {
+      "id": "war_horse",
+      "category": "environment",
+      "path": "models/environment/war_horse.glb",
+      "target_height_m": 1.55,
+      "priority": "P0",
+      "needs_rig": true,
+      "prompt": "Strong Deccan warhorse, anatomically correct quadruped, tack and saddle appropriate to 17th-century Maratha cavalry, neutral standing pose, riggable game asset"
+    },
+    {
+      "id": "sahyadri_tree",
+      "category": "environment",
+      "path": "models/environment/sahyadri_tree.glb",
+      "target_height_m": 6.0,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Native Sahyadri broadleaf tree, realistic trunk and foliage, game-ready environment asset"
+    },
+    {
+      "id": "banyan_tree",
+      "category": "environment",
+      "path": "models/environment/banyan_tree.glb",
+      "target_height_m": 8.0,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Large Indian banyan tree with aerial roots, realistic game-ready environment asset"
+    },
+    {
+      "id": "palm_tree",
+      "category": "environment",
+      "path": "models/environment/palm_tree.glb",
+      "target_height_m": 7.0,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Deccan region palm tree, realistic game-ready environment asset"
+    },
+    {
+      "id": "dry_tree",
+      "category": "environment",
+      "path": "models/environment/dry_tree.glb",
+      "target_height_m": 5.0,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Dry twisted Deccan woodland tree, realistic game-ready environment asset"
+    },
+    {
+      "id": "sahyadri_mountain_cluster",
+      "category": "environment",
+      "path": "models/environment/sahyadri_mountain_cluster.glb",
+      "target_height_m": 25.0,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Layered rugged Sahyadri basalt mountain ridge cluster, Western Ghats silhouette, realistic game environment asset"
+    },
+    {
+      "id": "basalt_rock_cluster",
+      "category": "environment",
+      "path": "models/environment/basalt_rock_cluster.glb",
+      "target_height_m": 3.0,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Cluster of weathered dark Deccan basalt boulders, realistic game-ready environment asset"
+    },
+    {
+      "id": "deccan_village_hut",
+      "category": "environment",
+      "path": "models/environment/deccan_village_hut.glb",
+      "target_height_m": 3.2,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "17th-century Deccan village mud-and-stone hut with thatched roof, historically grounded, game-ready environment asset"
+    },
+    {
+      "id": "stone_well",
+      "category": "environment",
+      "path": "models/environment/stone_well.glb",
+      "target_height_m": 2.0,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Traditional circular Deccan village stone well, weathered basalt masonry, game-ready environment asset"
+    },
+    {
+      "id": "thorny_bush",
+      "category": "environment",
+      "path": "models/environment/thorny_bush.glb",
+      "target_height_m": 1.2,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Dry thorny Deccan scrub bush, realistic low-poly game environment asset"
+    },
+    {
+      "id": "wooden_palisade",
+      "category": "environment",
+      "path": "models/environment/wooden_palisade.glb",
+      "target_height_m": 3.0,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "17th-century field defensive wooden palisade stakes, modular game-ready environment asset"
+    },
+    {
+      "id": "grass_patch",
+      "category": "environment",
+      "path": "models/environment/grass_patch.glb",
+      "target_height_m": 0.5,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Small clump of dry Sahyadri grass, game-ready environment asset"
+    },
+    {
+      "id": "bhagwa_saffron_flag",
+      "category": "props",
+      "path": "models/props/bhagwa_saffron_flag.glb",
+      "target_height_m": 2.0,
+      "priority": "P0",
+      "needs_rig": false,
+      "prompt": "Flowing saffron Bhagwa flag on a wooden pole, historically styled cloth, game prop, no emblem unless separately specified"
+    },
+    {
+      "id": "deccan_cannon",
+      "category": "props",
+      "path": "models/props/deccan_cannon.glb",
+      "target_height_m": 2.2,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "17th-century Deccan cast-iron or bronze fort cannon on wooden carriage, historically grounded game prop"
+    },
+    {
+      "id": "nashik_dhol",
+      "category": "props",
+      "path": "models/props/nashik_dhol.glb",
+      "target_height_m": 0.65,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Traditional Nashik dhol drum with shoulder straps, detailed game prop"
+    },
+    {
+      "id": "supply_crate",
+      "category": "props",
+      "path": "models/props/supply_crate.glb",
+      "target_height_m": 0.8,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Rugged wooden military supply crate, 17th-century Deccan campaign prop"
+    },
+    {
+      "id": "clay_water_pot",
+      "category": "props",
+      "path": "models/props/clay_water_pot.glb",
+      "target_height_m": 0.45,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Traditional unglazed Deccan clay water pot, game prop"
+    },
+    {
+      "id": "arrow_bundle",
+      "category": "props",
+      "path": "models/props/arrow_bundle.glb",
+      "target_height_m": 0.7,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Bundle of period-appropriate arrows tied with cord, game prop"
+    },
+    {
+      "id": "maratha_talwar",
+      "category": "weapons",
+      "path": "models/weapons/maratha_talwar.glb",
+      "target_height_m": 0.95,
+      "priority": "P0",
+      "needs_rig": false,
+      "prompt": "Historically grounded 17th-century Maratha talwar, curved single-edged steel blade, hilt and grip, isolated game weapon asset"
+    },
+    {
+      "id": "dhal_shield",
+      "category": "weapons",
+      "path": "models/weapons/dhal_shield.glb",
+      "target_height_m": 0.55,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "Round Maratha dhal shield, dark metal with four bosses and central grip, 17th-century game weapon asset"
+    },
+    {
+      "id": "bhala_spear",
+      "category": "weapons",
+      "path": "models/weapons/bhala_spear.glb",
+      "target_height_m": 2.1,
+      "priority": "P2",
+      "needs_rig": false,
+      "prompt": "17th-century Maratha bhala spear with iron spearhead and wooden shaft, isolated game weapon asset"
+    }
+  ]
+}
