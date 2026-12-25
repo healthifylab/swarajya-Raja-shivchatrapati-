@@ -8,13 +8,13 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d121a;color:#f4ece1;font-family:system-ui,sans-serif;touch-action:none}
 #game{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1}
-.screen{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 0%,#382012,#080a0e 72%);display:flex;flex-direction:column;padding:14px;overflow:auto}
+.screen{position:fixed;inset:0;z-index:2000;pointer-events:auto;background:radial-gradient(circle at 50% 0%,#382012,#080a0e 72%);display:flex;flex-direction:column;padding:14px;overflow:auto}
 .hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .gold{color:#f0a830;font-weight:800;letter-spacing:2px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
 .card{background:#141923;border:1px solid #ffffff2b;border-radius:12px;padding:12px;color:#f4ece1;text-align:left;min-height:58px}
 .card.sel{border-color:#f0a830;background:#302113}.list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .row{display:flex;gap:10px;margin-top:auto;padding-top:10px;align-items:center}
-button{font:inherit;cursor:pointer;touch-action:manipulation}.btn{padding:12px 14px;border-radius:10px;border:1px solid #ffffff38;background:#1b1d24;color:#f4ece1;font-weight:700}
+button{font:inherit;cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2001}.btn{padding:12px 14px;border-radius:10px;border:1px solid #ffffff38;background:#1b1d24;color:#f4ece1;font-weight:700}
 .btn-gold{flex:1;background:linear-gradient(90deg,#d88f21,#f3ba4e);color:#191207;border:0;font-weight:900}
 .hud{position:fixed;inset:0;z-index:25;display:none;pointer-events:none}.hud.on{display:block}
 .hud-top{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;background:#0d0e12dc;border:1px solid #f0a83066;border-radius:12px;padding:10px 12px;pointer-events:auto}
@@ -50,6 +50,71 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}.btn{padding:12px 1
   <div class="pad"><button id="btnCam" class="btn">CAM</button><button id="btnHorse" class="btn">HORSE</button><button id="btnStealth" class="btn">STEALTH</button><button id="btnJump" class="btn">JUMP</button><button id="btnAtk" class="atk">⚔ STRIKE</button></div>
  </div>
 </div>
+
+
+<script>
+/* SWARAJYA V6.1 — menu recovery layer; independent of WebGL */
+(function(){
+  const heroes=[
+    ['Shivaji Raje','Founder · HP 120','Balanced blade, unbreakable will.'],
+    ['Sambhaji Raje',"Lion's Cub · HP 135",'Fearless warrior-prince.'],
+    ['Hambirrao Mohite','Sarsenapati · HP 130','Leads the Maratha cavalry.'],
+    ['Rajmata Jijabai','Iron Mother · HP 110','Swift and resolute.'],
+    ['Mavla','Sahyadri · HP 115','Agile fort warrior.']
+  ];
+  const chapters=[
+    ['I','Shivneri','Break the Adilshahi patrol at Shivneri.'],
+    ['II','Pratapgad','Hold the ridge at Pratapgad.'],
+    ['III','Pavankhind','Break the encirclement at Pavankhind.'],
+    ['IV','Lal Mahal','Strike swift in the courtyard.'],
+    ['V','Raigad','Defend the throne of Raigad.']
+  ];
+  function init(){
+    const $=id=>document.getElementById(id);
+    const hg=$('heroGrid'), cl=$('chList');
+    if(!hg||!cl) return;
+    if(!hg.children.length){
+      heroes.forEach((h,i)=>{
+        const b=document.createElement('button');
+        b.type='button'; b.className='card'+(!i?' sel':'');
+        b.innerHTML='<b>'+h[0]+'</b><div style="font-size:11px;color:#a69c8e">'+h[1]+'</div>';
+        b.addEventListener('click',()=>{
+          hg.querySelectorAll('.card').forEach((x,j)=>x.classList.toggle('sel',j===i));
+          $('heroDesc').textContent=h[2];
+          window.__swHero=i;
+        });
+        hg.appendChild(b);
+      });
+      $('heroDesc').textContent=heroes[0][2];
+    }
+    if(!cl.children.length){
+      chapters.forEach((c,i)=>{
+        const b=document.createElement('button');
+        b.type='button'; b.className='card'+(!i?' sel':''); b.style.display='flex'; b.style.gap='12px';
+        b.innerHTML='<span class="gold">'+c[0]+'</span><span><b>'+c[1]+'</b><div style="font-size:11px;color:#a69c8e">'+c[2]+'</div></span>';
+        b.addEventListener('click',()=>{
+          cl.querySelectorAll('.card').forEach((x,j)=>x.classList.toggle('sel',j===i));
+          $('chDesc').textContent=c[2]; window.__swChapter=i;
+        });
+        cl.appendChild(b);
+      });
+      $('chDesc').textContent=chapters[0][2];
+    }
+    const showCamp=()=>{$('heroScreen').classList.add('hidden');$('campScreen').classList.remove('hidden')};
+    $('skipHero').addEventListener('click',showCamp);
+    $('toCamp').addEventListener('click',showCamp);
+    $('backHero').addEventListener('click',()=>{$('campScreen').classList.add('hidden');$('heroScreen').classList.remove('hidden')});
+    $('enterField').addEventListener('click',()=>{
+      const i=window.__swChapter||0, c=chapters[i];
+      $('hudTitle').textContent=c[0]+'. '+c[1].toUpperCase();
+      $('campScreen').classList.add('hidden'); $('hud').classList.add('on');
+      const note=$('errBox'); if(note){note.style.display='block';note.textContent='Menu is active. If 3D is unavailable, reload with a stable internet connection.'}
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
 
 <script>
 (() => {
@@ -147,20 +212,4 @@ const tank=new THREE.Mesh(new THREE.CylinderGeometry(3.1,3.1,.8,12),stone2);tank
 const flag=new THREE.Group();let pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,8,8),new THREE.MeshStandardMaterial({color:0x49321b}));pole.position.y=4;flag.add(pole);let cloth=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.8),new THREE.MeshStandardMaterial({color:0xe87513,side:THREE.DoubleSide}));cloth.position.set(1.6,6.5,0);flag.add(cloth);flag.position.set(0,0,-21);scene.add(flag);
 player=new THREE.Group();player.position.set(0,0,10);scene.add(player);heroHolder=new THREE.Group();player.add(heroHolder);horseHolder=new THREE.Group();horseHolder.visible=false;player.add(horseHolder);
 api.setHero=h=>{heroHolder.clear();const model=fallback(h.id==='mavla'?0x6b4930:0x70452d,0xe58a20);heroHolder.add(model);};api.setHero(HEROES[heroIdx]);
-horseHolder.add((()=>{const h=new THREE.Group(),coat=new THREE.MeshStandardMaterial({color:0x684126,roughness:.9}),dark=new THREE.MeshStandardMaterial({color:0x241812}),mane=new THREE.MeshStandardMaterial({color:0x17120f}),leather=new THREE.MeshStandardMaterial({color:0x8c5425});function ell(rx,ry,rz,m,x,y,z){const o=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),m);o.scale.set(rx,ry,rz);o.position.set(x,y,z);h.add(o);return o}ell(.83,.48,.39,coat,0,1.15,0);ell(.42,.58,.32,coat,.48,1.55,0).rotation.z=-.35;ell(.28,.34,.26,coat,.76,1.92,0);ell(.23,.16,.21,dark,.88,1.75,0);for(const z of [-.16,.16]){ell(.07,.18,.07,coat,.68,2.2,z);ell(.045,.12,.045,mane,.68,2.22,z)}ell(.12,.5,.22,mane,.42,1.75,0).rotation.z=-.25;ell(.1,.45,.12,mane,-.83,1.48,0).rotation.z=-.5;for(const x of [-.48,.48])for(const z of [-.22,.22]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.085,.11,.76,8),coat);leg.position.set(x,.48,z);h.add(leg);const hoof=new THREE.Mesh(new THREE.CylinderGeometry(.11,.12,.16,8),dark);hoof.position.set(x,.08,z);h.add(hoof)}const saddle=new THREE.Mesh(new THREE.BoxGeometry(.66,.13,.5),leather);saddle.position.set(-.02,1.58,0);h.add(saddle);const bridle=new THREE.Mesh(new THREE.TorusGeometry(.22,.035,6,16),leather);bridle.position.set(.83,1.92,0);bridle.rotation.y=Math.PI/2;h.add(bridle);return h})());
-api.startChapter=c=>{player.position.set(0,0,10);mounted=c.horse;horseHolder.visible=mounted;heroHolder.position.y=mounted?1.1:0;enemies.forEach(e=>scene.remove(e));enemies=[];for(let i=0;i<c.count;i++){let e=new THREE.Group();e.position.set((i-(c.count-1)/2)*4.2,0,-5-(i%2)*3);scene.add(e);const enemyModel=fallback(0x51413a,0x8c3428);e.add(enemyModel);e.userData.alive=true;e.userData.hp=1;e.userData.hitFlash=0;e.userData.model=enemyModel;enemies.push(e)}};
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.05),now=performance.now();if(player){
- player.position.x=THREE.MathUtils.clamp(player.position.x+move.x*7*dt,-38,38);player.position.z=THREE.MathUtils.clamp(player.position.z+move.z*7*dt,-25,35);
- if(move.x||move.z)player.rotation.y=Math.atan2(move.x,move.z);
- if(!onGround){vy-=23*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;vy=0;onGround=true}}
- const heroModel=heroHolder&&heroHolder.children[0],swing=heroModel&&heroModel.userData.swingArm;
- if(swing){if(now<attackUntil){const p=1-(attackUntil-now)/620;swing.rotation.x=-1.65+Math.sin(p*Math.PI)*2.25;if(!attackHitDone&&p>.42){attackHitDone=true;let target=null,best=stealthMode?5.2:4.2;for(const e of enemies){if(!e.userData.alive)continue;const dx=e.position.x-player.position.x,dz=e.position.z-player.position.z,d=Math.sqrt(dx*dx+dz*dz);const facing=dx*Math.sin(player.rotation.y)+dz*Math.cos(player.rotation.y);if(d<best&&facing<-.15){best=d;target=e}}if(target){target.userData.alive=false;target.userData.hitFlash=1;target.visible=false;kills=Math.min(kills+1,CHAPTERS[chIdx].count);updateKills()}}}else{swing.rotation.x+=(0-swing.rotation.x)*Math.min(1,dt*12)}}
- for(const e of enemies){if(!e.userData.alive)continue;const dx=player.position.x-e.position.x,dz=player.position.z-e.position.z,dist=Math.hypot(dx,dz);if(dist>2.8&&dist<(stealthMode?5:18)){e.position.x+=(dx/dist)*.55*dt;e.position.z+=(dz/dist)*.55*dt;e.rotation.y=Math.atan2(dx,dz)}}
- let oy=[5.8,9.5,4.2][camMode],oz=[12,18,7.5][camMode];camera.position.lerp(new THREE.Vector3(player.position.x+0.8,player.position.y+oy,player.position.z+oz),.13);camera.lookAt(player.position.x,player.position.y+1.4,player.position.z-3)
- }
- cloth.rotation.y=Math.sin(now*.0018)*.18;renderer.render(scene,camera)}animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false)});
-status.textContent='3D READY';
-}catch(e){status.textContent='3D ERROR';note(e.message||e)}
-}
-function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createEle
+horseHolder.add((()=>{const h=new THREE.Group(),coat=new THREE.MeshStandardMaterial({color:0x684126,roughness:.9}),dark=new THREE.MeshStandardMaterial({color:0x241812}),mane=new THREE.MeshStandardMaterial({color:0x17120f}),leather=new THREE.MeshStandardMaterial({color:0x8c5425});function ell(rx,ry,rz,m,x,y,z){const o=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),m);o.scale.set(rx,ry,rz);o.position.set(x,y,z);h.add(o);return o}ell(.83,.48,.39,coat,0,1.15,0);ell(.42,.58,.32,coat,.48,1.55,0).rotation.z=-.35;ell(.28,.34,.26,coat,.76,1.92,0);ell(.23,.16,.21,dark,.88,1.75,0);for(const z of [-.16,.16]){ell(.07,.18,.07,coat,.68,2.2,z);ell(.045,.12,.045,mane,.68,2.22,z)}ell(.12,.5,.22,mane,.42,1.75,0).rotation.z=-.25;ell(.1,.45,.12,mane,-.83,1.48,0).rotation.z=-.5;for(const x of [-.48,.48])for(const z of [-.22,.22]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.085,.11,.76,8),coat);le
